@@ -46,4 +46,6 @@ def main(argv=None) -> None:
         from .report import render
         render()
     if a.cmd == "app":
-        subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "app.py")], check=False)
+        # localhost only: the app should not be reachable from other devices on the network.
+        subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "app.py"),
+                        "--server.address", "localhost"], check=False)
