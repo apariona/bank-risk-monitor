@@ -18,6 +18,7 @@ When each method flags the riskiest 5% of banks and has four quarters to give a 
 - **The recent edge comes from Silicon Valley Bank, Signature Bank and First Republic.** The ratios were chosen knowing what happened in 2023, so this is not a blind test. With 20 failures the difference could also be chance (exact test, p = 0.38).
 - **Most flags are false alarms.** Only 0.6% of the score's flags since 2020 were followed by a failure within four quarters: 5,644 false alarms across 1,346 flagged banks.
 - **Silicon Valley Bank was not in the riskiest 5% on its last report.** The score flagged it in 4 of the 8 quarters before it failed, but not in the final two.
+- **Why one ratio is hard to beat.** Low equity is a late sign: 44% of the banks that failed from 2007 to 2019 already had equity below two percent of assets on their last report. One quarter before failure the ratio flagged 496 of 535 and the score 396. Eight quarters before, the score was ahead, 144 to 110, though recent failures do not confirm that. [Full analysis](docs/RESULTS.md).
 - **Median warning was 10.2 months** for the failures caught since 2020.
 
 This is an educational screening tool using public data. It is not a failure prediction, an official rating or financial advice.
@@ -25,6 +26,20 @@ This is an educational screening tool using public data. It is not a failure pre
 ![Bank Lookup page](docs/screenshots/lookup.jpg)
 
 ![Backtest page](docs/screenshots/backtest.jpg)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[FDIC API] --> B[Raw files]
+    B --> C[DuckDB SQL: ratios, peer ranks, scores]
+    C --> D[Backtest in Python]
+    C --> E[App data]
+    D --> F[Saved results]
+    E --> G[Streamlit app]
+    F --> G
+    F --> H[Numbers in these docs]
+```
 
 ## Set-up
 
@@ -64,7 +79,7 @@ The backtest needs the full database, so run `refresh` once first. It downloads 
 **Backtest rules**
 
 - A report counts as public 60 days after quarter-end. Rankings use only what was public on that date.
-- The method was developed on failures through 2019, locked with a hash, and committed. Only then was it run on failures from 2020. The commit history shows the order.
+- The method was developed on failures through 2019, locked with a hash, and committed. Only then was it run on failures from 2020. The commit history shows the order. Later analysis of why the results came out this way is labelled as such and changed nothing.
 - A failure is caught if the bank was flagged at least once in the 4 or 8 quarters before it failed.
 - A logistic regression on the same ratios was tried and not adopted. It beat the score on development data but not equity / assets alone.
 
@@ -103,7 +118,7 @@ The backtest needs the full database, so run `refresh` once first. It downloads 
 ## Checks
 
 - Tests cover ratio arithmetic, units, joins, missing data, look-ahead and every app page. All twelve ratios are also recalculated in pandas, separately from the SQL.
-- 37 of 39 figures match reports published by the FDIC and its Inspector General for 3 banks. The two exceptions are explained in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+- 40 of 44 figures match reports published by the FDIC and by federal inspectors general for 4 failed banks, including Silicon Valley Bank. Securities losses added up over all banks are within 0.8% of the FDIC's own total. The 4 exceptions are explained in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## Limits
 
@@ -124,6 +139,6 @@ The backtest needs the full database, so run `refresh` once first. It downloads 
 | `app/` | The Streamlit app |
 | `outputs/` | Saved results. Every figure in this README comes from here |
 | `data/app/` | The small data files the app reads |
-| `docs/` | [Decisions](docs/DECISIONS.md), [data dictionary](docs/data_dictionary.md), [verification](docs/VERIFICATION.md), [deployment](docs/DEPLOY.md), [final report](docs/FINAL_REPORT.md), [interview guide](docs/INTERVIEW_GUIDE.md) |
+| `docs/` | [Results explained](docs/RESULTS.md), [decisions](docs/DECISIONS.md), [data dictionary](docs/data_dictionary.md), [verification](docs/VERIFICATION.md), [deployment](docs/DEPLOY.md), [final report](docs/FINAL_REPORT.md), [interview guide](docs/INTERVIEW_GUIDE.md) |
 
 Data: [FDIC BankFind Suite API](https://api.fdic.gov/banks/docs/), downloaded 2026-12-24. This project is not affiliated with or endorsed by the FDIC.

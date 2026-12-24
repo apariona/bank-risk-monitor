@@ -47,10 +47,10 @@ The score did not clearly beat equity / assets. At the 5% setting it caught 15 o
 Because I tested it fairly and can say how good it is. The score also explains where a bank stands and why, which one ratio cannot do.
 
 **3. Why is equity / assets so hard to beat?**
-Regulators must act when capital gets very low, so low capital is close to the definition of failing. Losses from any cause end up reducing equity.
+Regulators must act when capital gets very low, so low capital is close to the definition of failing. Among banks that failed from 2007 to 2019, 44% were already below two percent equity on their last report. So the ratio is strongest just before failure: one quarter ahead it flagged 496 of 535, against 396 for my score. Eight quarters ahead my score flagged more, 144 against 110. I found that after the holdout, and recent failures do not confirm it, so I call it an idea to test and not a result.
 
 **4. Would it have caught Silicon Valley Bank?**
-Partly. It was in the riskiest 5% in 4 of the 8 quarters before it failed, but not in the last two. On its last report it ranked riskier than 85% of all banks. Its interest rate category was at 97 out of 100, but its loans looked healthy, and averaging hid that.
+Partly. It was in the riskiest 5% in 4 of the 8 quarters before it failed, but not in the last two. On its last report it ranked riskier than 85% of all banks. Its interest rate category was at 97 out of 100, but its loans looked healthy, and averaging hid that. Its liquidity category was only 38: nearly all its deposits were uninsured, but it also held a lot of securities, and the score treats those as easy to sell. SVB showed that securities carrying large losses are not.
 
 **5. Isn't that hindsight?**
 Yes, partly. I chose the ratios knowing about 2023, so I report results with and without those three banks.
@@ -77,7 +77,7 @@ AFS losses are already deducted from equity, HTM losses are not. I add the AFS l
 I never fill it in. A category needs at least half its ratios and a score needs four of five categories. The biggest gap is savings institutions before 2012, which did not report securities fair values in this data.
 
 **13. How do you know the numbers are right?**
-I recalculated every ratio in pandas, separately from the SQL. I also compared 39 figures for 3 banks with reports by the FDIC and its Inspector General: 37 match. One of the other two is a rounding difference, and the other compares a bank's internal records with its public report.
+I recalculated every ratio in pandas, separately from the SQL. I also compared 44 figures for 4 banks with reports by the FDIC and federal inspectors general: 40 match, and I can list the 4 that do not. Adding up securities losses over every bank also lands within 0.8% of the FDIC's total.
 
 **14. What does it miss?**
 Problems that are not in the numbers, such as fraud or management, and anything faster than a quarter, such as a run. At the 5% setting it missed 5 of 20 recent failures.

@@ -18,6 +18,8 @@ Riskiest 5% of banks flagged, four-quarter warning window:
 
 **What this supports.** The score is a reasonable way to see where a bank stands against its peers. There is no solid evidence that it finds failures better than equity / assets. It was worse on development data, and its holdout edge (4 failures only it caught against 1 only the ratio caught, p = 0.38) rests on the three 2023 failures that informed the choice of ratios.
 
+**Why.** Low equity is a late sign, and 44% of the banks that failed from 2007 to 2019 already had equity below two percent of assets on their last report. The ratio's lead comes from the last three quarters before failure. Eight quarters before, the score flagged more (144 against 110 of 535), but recent failures do not confirm this. This was looked at after the holdout and is explained in [RESULTS.md](RESULTS.md).
+
 ### Case studies
 
 | Bank | Quarters in riskiest 5%, score | Same, equity / assets | Score's rank on last public report |
@@ -36,9 +38,9 @@ At these settings the score missed 5 of 20 holdout failures: Heartland Tri-State
 
 - **Data:** full history with paging, retries, resumable downloads and checks against the record count the API reports.
 - **Scoring:** ratios, peer groups and scores in SQL. 99.8% of bank-quarters have a score.
-- **Backtest:** the method was committed and locked before the holdout ran. It was run once, and no method change followed.
-- **App:** four pages, tested on active, failed, merged, renamed and unknown banks, and on phone width.
-- **Verification:** 37 of 39 figures match published FDIC reports for 3 banks ([details](VERIFICATION.md)).
+- **Backtest:** the method was committed and locked before the holdout ran. No method change followed. Later runs with the same data gave the same results.
+- **App:** five pages, tested on active, failed, merged, renamed and unknown banks, and on phone width.
+- **Verification:** 40 of 44 figures match published reports for 4 failed banks, and industry totals are within 0.8% ([details](VERIFICATION.md)).
 
 ## What does not work, or is weak
 

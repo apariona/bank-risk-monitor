@@ -1,0 +1,8 @@
+line-length = 150
+# The files whose hash is locked are checked but never reformatted.
+[lint]
+select = ["E", "F", "W", "B", "UP"]
+ignore = ["B905", "UP017"]
+[lint.per-file-ignores]
+"app/common.py" = ["E402"]                # the source path is added before the imports
+"tests/*" = ["E741", "F841"]              # DuckDB reads local variables by name

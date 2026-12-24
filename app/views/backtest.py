@@ -5,6 +5,7 @@ import streamlit as st
 import common as c
 
 dev, hold = c.output("backtest_development.json"), c.output("backtest_holdout.json")
+more = c.output("exploration.json")
 fails, cases = c.output("holdout_failures.csv"), c.output("case_studies.csv")
 
 
@@ -42,7 +43,8 @@ for label, key, colour in methods:
     fig.add_trace(go.Bar(name=label, x=[p for p, _ in periods], y=[100 * g["caught_share"] for g in got],
                          marker_color=colour, marker_cornerradius=4, width=.28,
                          text=[f"{g['caught']} of {g['failures']}" for g in got], textposition="outside",
-                         textfont=dict(color=c.INK, size=12), constraintext="none", cliponaxis=False, hovertemplate="%{x}<br>%{y:.0f}% caught (%{text})"))
+                         textfont=dict(color=c.INK, size=12), constraintext="none", cliponaxis=False,
+                         hovertemplate="%{x}<br>%{y:.0f}% caught (%{text})"))
 c.layout(fig, 320, barmode="group", bargap=.35, bargroupgap=.08)
 fig.update_yaxes(range=[0, 112], ticksuffix="%", tickvals=[0, 25, 50, 75, 100])
 fig.update_xaxes(showgrid=False, tickfont_color=c.INK)
@@ -73,6 +75,41 @@ st.dataframe(results_table(dev["results"], two), hide_index=True, width="stretch
 st.caption("A false alarm is one bank flagged in one quarter that did not fail within the horizon, so one bank can count "
            "many times. The logistic regression was tested on later development years only and was not adopted; see "
            "Methodology.")
+
+st.header("Why is one ratio so hard to beat?")
+prof = more["failed_bank_profile"]["development"]
+lead = pd.DataFrame(more["by_lead_time"])
+ld = lead[lead["period"] == "development"].set_index("quarters_before")
+lh = lead[lead["period"] == "holdout"].set_index("quarters_before")
+st.markdown(
+    f"**Low equity is a late sign.** Among banks that failed from 2007 to 2019, {prof['share_under_2pct_equity']:.0%} "
+    "already had equity below 2% of assets on their last public report. Regulators generally have to close a bank around "
+    f"that point. So the ratio does best just before failure: one quarter ahead it flagged {ld.loc[1, 'equity_assets']} "
+    f"of {ld.loc[1, 'failures']} and the score {ld.loc[1, 'score']}. The two were level about four quarters ahead. Eight "
+    f"quarters ahead the score flagged more, {ld.loc[8, 'score']} against {ld.loc[8, 'equity_assets']}.")
+fig = c.lines([("Peer score", ld.index, 100 * ld["score"] / ld["failures"], c.BLUE),
+               ("Equity / assets only", ld.index, 100 * ld["equity_assets"] / ld["failures"], c.ORANGE)],
+              suffix="%", yrange=[0, 100])
+fig.update_traces(mode="lines+markers", marker_size=8)
+fig.update_xaxes(autorange="reversed", dtick=1, title="Quarters before failure", showgrid=False, hoverformat="d")
+c.show(fig, "lead")
+st.caption(f"Share of the {ld.loc[1, 'failures']} failures from 2007 to 2019 that were in the riskiest 5%, by how long before "
+           "failure the ranking was made. The recent failures do not confirm the pattern: eight quarters ahead the score "
+           f"flagged {lh.loc[8, 'score']} of {lh.loc[8, 'failures']} and the ratio {lh.loc[8, 'equity_assets']}.")
+st.subheader("Each ratio on its own")
+one = pd.DataFrame(more["single_ratios"]).pivot(index="metric", columns="period", values="bank_quarter_recall")
+one = one.reindex(one["development"].sort_values(ascending=False).index)
+st.dataframe(pd.DataFrame({"Ratio": [c.METRICS[k][0] for k in one.index], "2007 to 2019": 100 * one["development"],
+                           "Since 2020": 100 * one["holdout"]}), hide_index=True, width="stretch", height=458,
+             column_config={k: st.column_config.ProgressColumn(k, min_value=0, max_value=100, format="%.0f%%")
+                            for k in ("2007 to 2019", "Since 2020")})
+st.caption("Share of failing bank-quarters flagged when banks are ranked on one ratio, flagging the riskiest 5% and looking "
+           "four quarters ahead. Picking banks at random would score about 5%. Here every ratio "
+           "is ranked within size groups, so equity / assets differs slightly from the table above, which ranks all banks "
+           "together. Uninsured deposits carried no warning in "
+           "the 2008 crisis and some since 2020.")
+st.info("This section was added after the 2020 onward results were known. It explains them. It was not used to change "
+        "the score.")
 
 st.header("Every failure since 2020")
 f = fails[(fails["horizon_quarters"] == h) & (fails["flag_rate"] == r)]

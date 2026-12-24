@@ -35,6 +35,29 @@ def export(db_path=DB_PATH, log=print) -> None:
             SELECT report_date, peer_group, metric, CAST(round(any_value(peer_median), 2) AS FLOAT) AS peer_median
             FROM metric_percentiles JOIN peers USING (cert, report_date) GROUP BY ALL ORDER BY ALL
         ) TO '{(APP_DATA / "peer_medians.parquet").as_posix()}' (FORMAT parquet, COMPRESSION zstd)""")
+        # Industry view: the spread of each ratio by quarter, for each size group and for all banks (group 0).
+        con.execute(f"""COPY (
+            WITH v AS (
+                SELECT p.report_date, p.peer_group, q.metric, q.value
+                FROM metric_percentiles q JOIN peers p USING (cert, report_date)),
+            g AS (SELECT * FROM v UNION ALL SELECT report_date, 0, metric, value FROM v)
+            SELECT report_date, CAST(peer_group AS UTINYINT) AS peer_group, metric, count(*) AS banks,
+                   CAST(round(quantile_disc(value, 0.25), 2) AS FLOAT) AS p25,
+                   CAST(round(quantile_disc(value, 0.50), 2) AS FLOAT) AS p50,
+                   CAST(round(quantile_disc(value, 0.75), 2) AS FLOAT) AS p75
+            FROM g GROUP BY ALL ORDER BY ALL
+        ) TO '{(APP_DATA / "industry.parquet").as_posix()}' (FORMAT parquet, COMPRESSION zstd)""")
+        con.execute(f"""COPY (
+            WITH b AS (
+                SELECT report_date, count(*) AS banks, sum(ASSET) / 1e9 AS assets_t, sum(DEP) / 1e9 AS deposits_t,
+                       -- savings institutions did not report fair values before 2012, so earlier totals are partial
+                       CASE WHEN report_date >= DATE '2012-03-31' THEN sum(SCHA - SCHF) / 1e6 END AS htm_loss_b,
+                       CASE WHEN report_date >= DATE '2012-03-31' THEN sum(SCAA - SCAF) / 1e6 END AS afs_loss_b
+                FROM bank_quarter WHERE report_date >= (SELECT score_from FROM cfg_param) GROUP BY 1)
+            SELECT b.*, (SELECT count(*) FROM failures f WHERE f.fail_date <= b.report_date
+                         AND f.fail_date > last_day(b.report_date - INTERVAL 3 MONTH)) AS failures
+            FROM b ORDER BY 1
+        ) TO '{(APP_DATA / "industry_totals.parquet").as_posix()}' (FORMAT parquet, COMPRESSION zstd)""")
         # Status: failed (FDIC failure record), closed (merged or closed without failing), or active.
         con.execute(f"""COPY (
             WITH last AS (

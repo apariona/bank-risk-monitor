@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import duckdb
@@ -119,13 +120,31 @@ def verify(con) -> tuple[int, int]:
             LATERAL (VALUES ('assets_m', ASSET / 1e3), ('deposits_m', DEP / 1e3), ('uninsured_m', DEPUNINS / 1e3),
                 ('uninsured_pct', uninsured_share), ('leverage_pct', leverage_ratio),
                 ('htm_fair_value_m', SCHF / 1e3), ('afs_fair_value_m', SCAF / 1e3),
-                ('securities_loss_m', (SCHA - SCHF + SCAA - SCAF) / 1e3)) u(item, ours))
-        SELECT p.bank, p.report_date, p.item, p.published, round(o.ours, 4) AS ours, p.decimals,
+                ('htm_loss_m', (SCHA - SCHF) / 1e3), ('afs_loss_m', (SCAA - SCAF) / 1e3),
+                ('securities_loss_m', (SCHA - SCHF + SCAA - SCAF) / 1e3)) u(item, ours)
+            UNION ALL      -- certificate 0 stands for every bank in the universe added together
+            SELECT 0, report_date, u.* FROM (
+                SELECT report_date, sum(SCHA - SCHF) / 1e3 AS h, sum(SCAA - SCAF) / 1e3 AS a FROM bank_quarter GROUP BY 1),
+            LATERAL (VALUES ('htm_loss_m', h), ('afs_loss_m', a), ('securities_loss_m', h + a)) u(item, ours))
+        SELECT p.cert, p.bank, p.report_date, p.item, p.published, round(o.ours, 4) AS ours, p.decimals,
+               round(100 * (o.ours / p.published - 1), 2) AS difference_pct,
                abs(o.ours - p.published) <= 0.5 * power(10, -p.decimals) + 1e-9 AS matches, p.source
         FROM read_csv('{src}') p LEFT JOIN ours o USING (cert, report_date, item)
         ORDER BY p.bank, p.report_date, p.item""").df()
     df.to_csv(OUTPUTS / "verification.csv", index=False, lineterminator="\n")
     return int(df["matches"].sum()), len(df)
+
+
+def compact(db_path: Path = DB_PATH) -> None:
+    """Rewrite the database without the free space left by replaced tables."""
+    tmp = db_path.with_suffix(".compact")
+    tmp.unlink(missing_ok=True)
+    con = duckdb.connect()
+    con.execute(f"ATTACH '{db_path.as_posix()}' AS old (READ_ONLY)")
+    con.execute(f"ATTACH '{tmp.as_posix()}' AS new")
+    con.execute("COPY FROM DATABASE old TO new")
+    con.close()
+    os.replace(tmp, db_path)
 
 
 def build(config: dict, db_path: Path = DB_PATH, log=print) -> dict:
@@ -139,12 +158,15 @@ def build(config: dict, db_path: Path = DB_PATH, log=print) -> dict:
         load_raw(con, "institutions", RAW / "institutions", d["institution_fields"])
         run_sql(con)
         check_integrity(con)
+        for name in ("financials", "failures", "institutions"):
+            con.execute(f"DROP TABLE raw_{name}")      # still in data/raw
         dq = data_quality(con)
         save("data_quality.json", dq)
         n_ok, n_all = verify(con)
         log(f"Published FDIC figures matched: {n_ok} of {n_all} (outputs/verification.csv)")
         log(f"Built {dq['bank_quarters']:,} bank-quarters for {dq['banks']:,} banks, "
             f"{dq['first_quarter']} to {dq['last_quarter']}")
-        return dq
     finally:
         con.close()
+    compact(db_path)
+    return dq

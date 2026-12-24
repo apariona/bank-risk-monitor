@@ -18,6 +18,8 @@ Riskiest 5% of banks flagged, four-quarter warning window:
 
 **What this supports.** The score is a reasonable way to see where a bank stands against its peers. There is no solid evidence that it finds failures better than equity / assets. It was worse on development data, and its holdout edge ({{score_only}} failures only it caught against {{eq_only}} only the ratio caught, p = {{sign_p}}) rests on the three 2023 failures that informed the choice of ratios.
 
+**Why.** Low equity is a late sign, and {{dev_under2}} of the banks that failed from 2007 to 2019 already had equity below two percent of assets on their last report. The ratio's lead comes from the last three quarters before failure. Eight quarters before, the score flagged more ({{lead_dev_8_score}} against {{lead_dev_8_eq}} of {{lead_dev_8_n}}), but recent failures do not confirm this. This was looked at after the holdout and is explained in [RESULTS.md](RESULTS.md).
+
 ### Case studies
 
 | Bank | Quarters in riskiest 5%, score | Same, equity / assets | Score's rank on last public report |
@@ -36,9 +38,9 @@ At these settings the score missed {{missed_n}} of {{hold_score_4q5_n}} holdout 
 
 - **Data:** full history with paging, retries, resumable downloads and checks against the record count the API reports.
 - **Scoring:** ratios, peer groups and scores in SQL. {{scored}} of bank-quarters have a score.
-- **Backtest:** the method was committed and locked before the holdout ran. It was run once, and no method change followed.
-- **App:** four pages, tested on active, failed, merged, renamed and unknown banks, and on phone width.
-- **Verification:** {{verify_ok}} of {{verify_n}} figures match published FDIC reports for {{verify_banks}} banks ([details](VERIFICATION.md)).
+- **Backtest:** the method was committed and locked before the holdout ran. No method change followed. Later runs with the same data gave the same results.
+- **App:** five pages, tested on active, failed, merged, renamed and unknown banks, and on phone width.
+- **Verification:** {{verify_ok}} of {{verify_n}} figures match published reports for {{verify_banks}} failed banks, and industry totals are within {{industry_max_diff}} ([details](VERIFICATION.md)).
 
 ## What does not work, or is weak
 

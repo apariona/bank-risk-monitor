@@ -19,7 +19,7 @@ def test_documents_match_saved_outputs(name):
 
 def test_no_result_is_typed_by_hand_in_a_template():
     """Backtest-style figures ('15 of 20', '6.7%') may not appear in templates."""
-    allowed = {"5%", "99%", "20%", "95%"}   # flag rate, a round claim, category weight, interval level
+    allowed = {"5%", "10%", "99%", "20%", "95%"}   # flag rates, a round claim, category weight, interval level
     for name in report.TARGETS:
         t = (ROOT / "docs" / "templates" / name).read_text(encoding="utf-8")
         assert not re.findall(r"\b\d+ of \d+\b", t), name

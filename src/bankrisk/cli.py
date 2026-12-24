@@ -37,8 +37,12 @@ def main(argv=None) -> None:
         if not a.development_only:
             from .holdout import run_holdout
             run_holdout(config)
+            from .explore import run_exploration
+            run_exploration(config)
             from .report import render
             render()
+        from .build import compact
+        compact()
     if a.cmd == "freeze":
         from .freeze import freeze
         print(freeze(config))

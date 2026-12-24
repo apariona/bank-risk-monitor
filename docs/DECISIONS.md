@@ -59,10 +59,20 @@ Choices made while building this project, in order. Each says what was chosen, w
 
 **D-024. No method change after the holdout.** The frozen method was run once on 2020-onward failures and the result was committed. Later reruns with the same data gave identical outputs. No bug affecting the results was found.
 
-**D-025. The FDIC news site was not used.** It answered automated requests with 403. Published figures were taken instead from FDIC and FDIC Inspector General reports hosted on sites that allow downloads (`docs/VERIFICATION.md`). Silicon Valley Bank was therefore not checked against an outside source.
+**D-025. The FDIC news site was not used.** It answered automated requests with 403. Published figures were taken instead from FDIC and FDIC Inspector General reports hosted on sites that allow downloads (`docs/VERIFICATION.md`). Silicon Valley Bank was later checked against a Federal Reserve Inspector General report, and the industry total against the FDIC's own email bulletin.
 
 **D-026. Documents are generated from templates.** The README, final report and interview guide take their backtest and data figures from `outputs/`, and a test fails if they disagree.
 
 **D-027. No separate small-sample version was kept.** The full history downloaded in minutes, so the first working version already used all of it. The field checks were done on 12 sample quarters first.
 
 **D-028. No licence file.** Choosing a licence is the owner's decision. Without one, others may read the public code but have no permission to reuse it.
+
+## Review pass, after the first complete version
+
+**D-029. Analysis of why the baseline does so well, added after the holdout.** `src/bankrisk/explore.py` looks at lead time, flag rates, single ratios, dropped categories and the publication delay. It uses holdout failures that had already been seen, so it can explain but not justify a change. The frozen files were not edited, and rerunning the backtest gave identical development and holdout files. Dropping the liquidity category would have improved development results. It was not dropped.
+
+**D-030. Industry page.** It shows medians and totals over time and adds no new score. Dollar totals for securities losses start in 2012, because savings institutions are missing before then.
+
+**D-031. Smaller database.** The raw tables are dropped after staging and the file is compacted. The raw downloads stay in `data/raw/`.
+
+**D-032. Lint in CI, but no reformatting.** Reformatting the locked files would change their hash.

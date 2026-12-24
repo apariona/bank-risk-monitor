@@ -21,7 +21,7 @@ def text(at):
     return " ".join(str(e.value) for e in parts)
 
 
-@pytest.mark.parametrize("name", ["lookup", "compare", "backtest", "methodology"])
+@pytest.mark.parametrize("name", ["lookup", "compare", "industry", "backtest", "methodology"])
 def test_page_opens(name):
     assert not page(name).exception
 
@@ -88,6 +88,15 @@ def test_backtest_settings(h, r):
     at.radio[0].set_value(h).run()
     at.radio[1].set_value(r).run()
     assert not at.exception
+
+
+def test_industry_works_for_every_ratio_and_size():
+    at = page("industry")
+    for metric in ("unrealized_loss_eq", "cre_capital", "roa"):
+        for group in (0, 1, 5):
+            at.selectbox[0].set_value(metric)
+            at.selectbox[1].set_value(group).run()
+            assert not at.exception
 
 
 def test_wording_stays_neutral():

@@ -41,7 +41,8 @@ if pd.isna(row["score"]):
 else:
     st.subheader(c.standing(row["peer_percentile"]))
     a, b_, d, e = st.columns(4)
-    a.metric("Risk score (0 to 100)", f"{row['score']:.1f}", help="Average of the category scores. 50 is typical for the peer group; higher means riskier than peers.")
+    a.metric("Risk score (0 to 100)", f"{row['score']:.1f}", help="Average of the category scores. "
+             "50 is typical for the peer group; higher means riskier than peers.")
     b_.metric("Riskier than", f"{row['peer_percentile']:.0f}% of peers")
     d.metric("Peer group", group, help=f"{int(row['peer_count']):,} banks of similar size this quarter")
     e.metric("Total assets", c.money(row["assets_k"]))

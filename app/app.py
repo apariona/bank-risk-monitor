@@ -8,6 +8,7 @@ common.style()
 page = st.navigation([
     st.Page("views/lookup.py", title="Bank Lookup", url_path="lookup", default=True),
     st.Page("views/compare.py", title="Compare", url_path="compare"),
+    st.Page("views/industry.py", title="Industry", url_path="industry"),
     st.Page("views/backtest.py", title="Backtest", url_path="backtest"),
     st.Page("views/methodology.py", title="Methodology", url_path="methodology"),
 ], position="top")

@@ -1,5 +1,4 @@
 """Downloader behaviour with a fake API: paging, retries, resuming, truncation."""
-import json
 
 import pytest
 

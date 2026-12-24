@@ -59,7 +59,7 @@ A sign-in window opens the first time. Then open the **Actions** tab on GitHub a
 ## 5. Check the live app
 
 - Search `24735`. You should see Silicon Valley Bank, marked as failed.
-- Open Compare, Backtest and Methodology.
+- Open Compare, Industry, Backtest and Methodology.
 - Open it on your phone.
 - Add the link to the top of `docs/templates/README.md`, then run `.\.venv\Scripts\python.exe run.py report`, commit and push.
 

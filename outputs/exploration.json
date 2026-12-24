@@ -1,0 +1,925 @@
+{
+  "note": "Exploratory. Written after the holdout was opened; not used to change the method.",
+  "by_lead_time": [
+    {
+      "period": "development",
+      "quarters_before": 1,
+      "failures": 535,
+      "score": 396,
+      "equity_assets": 496,
+      "score_only": 13,
+      "equity_assets_only": 113,
+      "p_value": 4.524471384904378e-21
+    },
+    {
+      "period": "development",
+      "quarters_before": 2,
+      "failures": 535,
+      "score": 357,
+      "equity_assets": 444,
+      "score_only": 33,
+      "equity_assets_only": 120,
+      "p_value": 8.276309548310353e-13
+    },
+    {
+      "period": "development",
+      "quarters_before": 3,
+      "failures": 535,
+      "score": 309,
+      "equity_assets": 373,
+      "score_only": 54,
+      "equity_assets_only": 118,
+      "p_value": 1.1872180543972704e-06
+    },
+    {
+      "period": "development",
+      "quarters_before": 4,
+      "failures": 535,
+      "score": 283,
+      "equity_assets": 287,
+      "score_only": 89,
+      "equity_assets_only": 93,
+      "p_value": 0.8240980930696915
+    },
+    {
+      "period": "development",
+      "quarters_before": 5,
+      "failures": 535,
+      "score": 231,
+      "equity_assets": 232,
+      "score_only": 79,
+      "equity_assets_only": 80,
+      "p_value": 1.0
+    },
+    {
+      "period": "development",
+      "quarters_before": 6,
+      "failures": 535,
+      "score": 184,
+      "equity_assets": 171,
+      "score_only": 79,
+      "equity_assets_only": 66,
+      "p_value": 0.3189894748159884
+    },
+    {
+      "period": "development",
+      "quarters_before": 7,
+      "failures": 535,
+      "score": 154,
+      "equity_assets": 142,
+      "score_only": 69,
+      "equity_assets_only": 57,
+      "p_value": 0.32712296721677864
+    },
+    {
+      "period": "development",
+      "quarters_before": 8,
+      "failures": 535,
+      "score": 144,
+      "equity_assets": 110,
+      "score_only": 74,
+      "equity_assets_only": 40,
+      "p_value": 0.0018667182273169071
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 1,
+      "failures": 20,
+      "score": 12,
+      "equity_assets": 12,
+      "score_only": 3,
+      "equity_assets_only": 3,
+      "p_value": 1.0
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 2,
+      "failures": 20,
+      "score": 10,
+      "equity_assets": 12,
+      "score_only": 1,
+      "equity_assets_only": 3,
+      "p_value": 0.625
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 3,
+      "failures": 20,
+      "score": 13,
+      "equity_assets": 11,
+      "score_only": 5,
+      "equity_assets_only": 3,
+      "p_value": 0.7265625
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 4,
+      "failures": 20,
+      "score": 12,
+      "equity_assets": 9,
+      "score_only": 4,
+      "equity_assets_only": 1,
+      "p_value": 0.375
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 5,
+      "failures": 20,
+      "score": 8,
+      "equity_assets": 9,
+      "score_only": 1,
+      "equity_assets_only": 2,
+      "p_value": 1.0
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 6,
+      "failures": 20,
+      "score": 8,
+      "equity_assets": 8,
+      "score_only": 1,
+      "equity_assets_only": 1,
+      "p_value": 1.0
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 7,
+      "failures": 20,
+      "score": 5,
+      "equity_assets": 7,
+      "score_only": 1,
+      "equity_assets_only": 3,
+      "p_value": 0.625
+    },
+    {
+      "period": "holdout",
+      "quarters_before": 8,
+      "failures": 20,
+      "score": 6,
+      "equity_assets": 6,
+      "score_only": 2,
+      "equity_assets_only": 2,
+      "p_value": 1.0
+    }
+  ],
+  "by_flag_rate": [
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.01,
+      "failures": 535,
+      "caught": 250,
+      "share": 0.4672897196261682
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.02,
+      "failures": 535,
+      "caught": 335,
+      "share": 0.6261682242990654
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.03,
+      "failures": 535,
+      "caught": 389,
+      "share": 0.7271028037383177
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 472,
+      "share": 0.8822429906542056
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.075,
+      "failures": 535,
+      "caught": 501,
+      "share": 0.9364485981308411
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.1,
+      "failures": 535,
+      "caught": 515,
+      "share": 0.9626168224299065
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.15,
+      "failures": 535,
+      "caught": 523,
+      "share": 0.9775700934579439
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.2,
+      "failures": 535,
+      "caught": 526,
+      "share": 0.983177570093458
+    },
+    {
+      "period": "development",
+      "method": "score",
+      "flag_rate": 0.25,
+      "failures": 535,
+      "caught": 527,
+      "share": 0.9850467289719627
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.01,
+      "failures": 535,
+      "caught": 437,
+      "share": 0.8168224299065421
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.02,
+      "failures": 535,
+      "caught": 469,
+      "share": 0.8766355140186916
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.03,
+      "failures": 535,
+      "caught": 485,
+      "share": 0.9065420560747663
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 498,
+      "share": 0.930841121495327
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.075,
+      "failures": 535,
+      "caught": 504,
+      "share": 0.9420560747663551
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.1,
+      "failures": 535,
+      "caught": 507,
+      "share": 0.9476635514018692
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.15,
+      "failures": 535,
+      "caught": 514,
+      "share": 0.9607476635514018
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.2,
+      "failures": 535,
+      "caught": 524,
+      "share": 0.9794392523364486
+    },
+    {
+      "period": "development",
+      "method": "equity_assets",
+      "flag_rate": 0.25,
+      "failures": 535,
+      "caught": 526,
+      "share": 0.983177570093458
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.01,
+      "failures": 20,
+      "caught": 6,
+      "share": 0.3
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.02,
+      "failures": 20,
+      "caught": 10,
+      "share": 0.5
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.03,
+      "failures": 20,
+      "caught": 13,
+      "share": 0.65
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 15,
+      "share": 0.75
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.075,
+      "failures": 20,
+      "caught": 15,
+      "share": 0.75
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.1,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.15,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.2,
+      "failures": 20,
+      "caught": 18,
+      "share": 0.9
+    },
+    {
+      "period": "holdout",
+      "method": "score",
+      "flag_rate": 0.25,
+      "failures": 20,
+      "caught": 19,
+      "share": 0.95
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.01,
+      "failures": 20,
+      "caught": 10,
+      "share": 0.5
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.02,
+      "failures": 20,
+      "caught": 11,
+      "share": 0.55
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.03,
+      "failures": 20,
+      "caught": 12,
+      "share": 0.6
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 12,
+      "share": 0.6
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.075,
+      "failures": 20,
+      "caught": 13,
+      "share": 0.65
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.1,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.15,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.2,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    },
+    {
+      "period": "holdout",
+      "method": "equity_assets",
+      "flag_rate": 0.25,
+      "failures": 20,
+      "caught": 16,
+      "share": 0.8
+    }
+  ],
+  "score_minus_baseline_development": [
+    {
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failed_banks": 535,
+      "recall_score": 0.6284640676373885,
+      "recall_equity_assets": 0.7482386096759042,
+      "gain": -0.11977454203851573,
+      "ci": [
+        -0.14941560198174383,
+        -0.08828396506249983
+      ]
+    },
+    {
+      "horizon_quarters": 8,
+      "flag_rate": 0.05,
+      "failed_banks": 535,
+      "recall_score": 0.48047977422389465,
+      "recall_equity_assets": 0.5268109125117592,
+      "gain": -0.04633113828786453,
+      "ci": [
+        -0.07277725960860633,
+        -0.021096305646422984
+      ]
+    }
+  ],
+  "failed_bank_profile": {
+    "development": {
+      "failures": 535,
+      "median_equity_assets": 2.1548174581388966,
+      "share_under_2pct_equity": 0.44485981308411215,
+      "median_category_scores": {
+        "capital": 99.4801,
+        "liquidity": 46.12069,
+        "rate": 47.240915,
+        "credit": 96.488773,
+        "earnings": 85.811209
+      }
+    },
+    "holdout": {
+      "failures": 20,
+      "median_equity_assets": 5.591477437049164,
+      "share_under_2pct_equity": 0.25,
+      "median_category_scores": {
+        "capital": 98.21230600000001,
+        "liquidity": 50.9959525,
+        "rate": 48.993185,
+        "credit": 68.22465700000001,
+        "earnings": 70.521131
+      }
+    }
+  },
+  "single_ratios": [
+    {
+      "metric": "equity_assets",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 493,
+      "caught_share": 0.9214953271028037,
+      "bank_quarter_recall": 0.7252231094410522,
+      "precision": 0.07706128967857856
+    },
+    {
+      "metric": "equity_assets",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 12,
+      "caught_share": 0.6,
+      "bank_quarter_recall": 0.4117647058823529,
+      "precision": 0.0038468583989741713
+    },
+    {
+      "metric": "leverage_ratio",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 501,
+      "caught_share": 0.9364485981308411,
+      "bank_quarter_recall": 0.7529356505401597,
+      "precision": 0.08000598921940508
+    },
+    {
+      "metric": "leverage_ratio",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 11,
+      "caught_share": 0.55,
+      "bank_quarter_recall": 0.3333333333333333,
+      "precision": 0.0031141234658362336
+    },
+    {
+      "metric": "uninsured_share",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 19,
+      "caught_share": 0.03551401869158879,
+      "bank_quarter_recall": 0.01737905119774542,
+      "precision": 0.0018466759832301857
+    },
+    {
+      "metric": "uninsured_share",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 4,
+      "caught_share": 0.2,
+      "bank_quarter_recall": 0.21568627450980393,
+      "precision": 0.002015021066129328
+    },
+    {
+      "metric": "cash_sec_assets",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 84,
+      "caught_share": 0.15700934579439252,
+      "bank_quarter_recall": 0.08266791921089714,
+      "precision": 0.008784188460770613
+    },
+    {
+      "metric": "cash_sec_assets",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 4,
+      "caught_share": 0.2,
+      "bank_quarter_recall": 0.0392156862745098,
+      "precision": 0.00036636746656896867
+    },
+    {
+      "metric": "loans_deposits",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 30,
+      "caught_share": 0.056074766355140186,
+      "bank_quarter_recall": 0.026303428839830906,
+      "precision": 0.0027949690556997404
+    },
+    {
+      "metric": "loans_deposits",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 0,
+      "caught_share": 0.0,
+      "bank_quarter_recall": 0.0,
+      "precision": 0.0
+    },
+    {
+      "metric": "unrealized_loss_eq",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 148,
+      "caught_share": 0.2766355140186916,
+      "bank_quarter_recall": 0.1573508689525599,
+      "precision": 0.01671990417248952
+    },
+    {
+      "metric": "unrealized_loss_eq",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 3,
+      "caught_share": 0.15,
+      "bank_quarter_recall": 0.21568627450980393,
+      "precision": 0.002015021066129328
+    },
+    {
+      "metric": "noncurrent_loans",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 429,
+      "caught_share": 0.8018691588785046,
+      "bank_quarter_recall": 0.6261155472052606,
+      "precision": 0.06653024555799561
+    },
+    {
+      "metric": "noncurrent_loans",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 10,
+      "caught_share": 0.5,
+      "bank_quarter_recall": 0.35294117647058826,
+      "precision": 0.003297307199120718
+    },
+    {
+      "metric": "net_chargeoffs",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 380,
+      "caught_share": 0.7102803738317757,
+      "bank_quarter_recall": 0.4579614842649131,
+      "precision": 0.048662407666200835
+    },
+    {
+      "metric": "net_chargeoffs",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 8,
+      "caught_share": 0.4,
+      "bank_quarter_recall": 0.3137254901960784,
+      "precision": 0.0029309397325517493
+    },
+    {
+      "metric": "cre_capital",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 412,
+      "caught_share": 0.7700934579439253,
+      "bank_quarter_recall": 0.5758572099577266,
+      "precision": 0.06118985825514075
+    },
+    {
+      "metric": "cre_capital",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 6,
+      "caught_share": 0.3,
+      "bank_quarter_recall": 0.11764705882352941,
+      "precision": 0.001099102399706906
+    },
+    {
+      "metric": "roa",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 487,
+      "caught_share": 0.9102803738317757,
+      "bank_quarter_recall": 0.6679192108971348,
+      "precision": 0.07097224995008984
+    },
+    {
+      "metric": "roa",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 11,
+      "caught_share": 0.55,
+      "bank_quarter_recall": 0.3333333333333333,
+      "precision": 0.0031141234658362336
+    },
+    {
+      "metric": "asset_growth",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 90,
+      "caught_share": 0.16822429906542055,
+      "bank_quarter_recall": 0.08548614372945045,
+      "precision": 0.009083649431024157
+    },
+    {
+      "metric": "asset_growth",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 6,
+      "caught_share": 0.3,
+      "bank_quarter_recall": 0.13725490196078433,
+      "precision": 0.0012822861329913904
+    },
+    {
+      "metric": "deposit_growth",
+      "period": "development",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 69,
+      "caught_share": 0.12897196261682242,
+      "bank_quarter_recall": 0.06622827618600281,
+      "precision": 0.007037332800958275
+    },
+    {
+      "metric": "deposit_growth",
+      "period": "holdout",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 20,
+      "caught": 6,
+      "caught_share": 0.3,
+      "bank_quarter_recall": 0.1568627450980392,
+      "precision": 0.0014654698662758747
+    }
+  ],
+  "leave_one_category_out": [
+    {
+      "dropped": null,
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 472,
+      "caught_share": 0.8822429906542056,
+      "bank_quarter_recall": 0.6284640676373885,
+      "precision": 0.06677979636654023
+    },
+    {
+      "dropped": "capital",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 341,
+      "caught_share": 0.6373831775700934,
+      "bank_quarter_recall": 0.3818694222639737,
+      "precision": 0.04057696146935516
+    },
+    {
+      "dropped": "liquidity",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 491,
+      "caught_share": 0.9177570093457944,
+      "bank_quarter_recall": 0.6984499765147957,
+      "precision": 0.07421641046116989
+    },
+    {
+      "dropped": "rate",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 461,
+      "caught_share": 0.8616822429906542,
+      "bank_quarter_recall": 0.6528886801315171,
+      "precision": 0.06937512477540428
+    },
+    {
+      "dropped": "credit",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 375,
+      "caught_share": 0.7009345794392523,
+      "bank_quarter_recall": 0.4260216063879756,
+      "precision": 0.04526851666999401
+    },
+    {
+      "dropped": "earnings",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 413,
+      "caught_share": 0.77196261682243,
+      "bank_quarter_recall": 0.5204321277595115,
+      "precision": 0.05530045917348772
+    }
+  ],
+  "publication_lag": [
+    {
+      "lag_days": 30,
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 476,
+      "caught_share": 0.8897196261682243,
+      "bank_quarter_recall": 0.6488011283497884,
+      "precision": 0.06866696521868935
+    },
+    {
+      "lag_days": 30,
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 503,
+      "caught_share": 0.9401869158878504,
+      "bank_quarter_recall": 0.7795016455101081,
+      "precision": 0.08249987560332388
+    },
+    {
+      "lag_days": 45,
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 474,
+      "caught_share": 0.8859813084112149,
+      "bank_quarter_recall": 0.638327853452325,
+      "precision": 0.06775013709556807
+    },
+    {
+      "lag_days": 45,
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 501,
+      "caught_share": 0.9364485981308411,
+      "bank_quarter_recall": 0.7627994363550963,
+      "precision": 0.08096116456453463
+    },
+    {
+      "lag_days": 60,
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 472,
+      "caught_share": 0.8822429906542056,
+      "bank_quarter_recall": 0.6284640676373885,
+      "precision": 0.06677979636654023
+    },
+    {
+      "lag_days": 60,
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 498,
+      "caught_share": 0.930841121495327,
+      "bank_quarter_recall": 0.7482386096759042,
+      "precision": 0.07950688760231583
+    },
+    {
+      "lag_days": 90,
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 466,
+      "caught_share": 0.8710280373831776,
+      "bank_quarter_recall": 0.6178403755868545,
+      "precision": 0.065879054865839
+    },
+    {
+      "lag_days": 90,
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "caught": 491,
+      "caught_share": 0.9177570093457944,
+      "bank_quarter_recall": 0.715962441314554,
+      "precision": 0.0763416099319183
+    }
+  ]
+}

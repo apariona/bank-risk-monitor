@@ -46,7 +46,7 @@ def style() -> None:
 def query(sql: str, params=None) -> pd.DataFrame:
     path = APP_DATA.as_posix()
     with duckdb.connect() as con:
-        for name in ("bank_quarters", "banks", "peer_medians"):
+        for name in ("bank_quarters", "banks", "peer_medians", "industry", "industry_totals"):
             con.execute(f"CREATE VIEW {name} AS SELECT * FROM '{path}/{name}.parquet'")
         return con.execute(sql, params or []).df()
 
@@ -188,7 +188,7 @@ def lines(series: list[tuple[str, pd.Series, pd.Series, str]], suffix="", height
           dashes=None) -> go.Figure:
     """series: (name, x, y, colour). Gaps in the data stay gaps."""
     fig = go.Figure()
-    for i, (name, x, y, colour) in enumerate(series):
+    for name, x, y, colour in series:
         fig.add_trace(go.Scatter(x=x, y=y, name=name, mode="lines", connectgaps=False,
                                  line=dict(color=colour, width=2, dash=(dashes or {}).get(name)),
                                  hovertemplate="%{y:.1f}" + suffix))

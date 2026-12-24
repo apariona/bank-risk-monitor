@@ -19,7 +19,8 @@ st.header("The twelve ratios")
 way = {"high": "Higher is riskier", "low": "Lower is riskier", "two_sided": "Far from the peer median is riskier"}
 st.table(pd.DataFrame([{
     "Category": c.CATEGORIES[m["category"]], "Ratio": c.METRICS[k][0], "Direction": way[m["riskier"]],
-    "Definition": c.METRICS[k][1].rsplit(". ", 1)[0].rstrip(".") + "." if m["riskier"] != "two_sided" else "Change from the same quarter one year earlier.",
+    "Definition": c.METRICS[k][1].rsplit(". ", 1)[0].rstrip(".") + "." if m["riskier"] != "two_sided"
+                  else "Change from the same quarter one year earlier.",
     "Missing": f"{dq['missing_percent'][k]['all']:.1f}%",
 } for k, m in cfg["metrics"].items()]).set_index("Category"))
 st.header("How the score is built")
@@ -49,6 +50,8 @@ st.markdown(f"""
 - **Baseline.** Ranking banks by equity / assets alone.
 - **Challenger.** A logistic regression on the same twelve percentiles was tried. It was not adopted, because it did not
   beat the equity / assets baseline on the development period.
+- **Later analysis.** The section on why one ratio is hard to beat was written after the 2020 onward results were known.
+  It did not change the method.
 - **Failures** are FDIC failure records. Assistance to banks that stayed open is excluded, and so are mergers of troubled
   banks that never became FDIC failures.
 """)
