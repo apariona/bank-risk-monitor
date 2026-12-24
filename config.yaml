@@ -1,0 +1,67 @@
+# Every tunable choice in the project lives here. The sections marked METHOD are
+# covered by the freeze hash (see src/bankrisk/freeze.py): changing them after the
+# freeze makes the holdout backtest refuse to run.
+
+data:
+  base_url: https://api.fdic.gov/banks
+  first_quarter: 2004-03-31      # 2004 is lookback only; scores start in 2005
+  score_from: 2005-03-31
+  page_size: 10000               # API maximum
+  workers: 4
+  max_retries: 6
+  timeout_seconds: 120
+  # Descriptive and dollar fields. Dollar amounts are in thousands of US dollars.
+  financial_fields:
+    [CERT, REPDTE, NAME, CITY, STALP, BKCLASS, INSFDIC, CALLFORM, ENDEFYMD,
+     ASSET, DEP, DEPDOM, EQ, RBCT1, AVASSETJ, RBC1AAJ,
+     DEPUNINS, CHBAL, SC, LNLSNET, LNLSGR,
+     SCHA, SCHF, SCAA, SCAF,
+     NCLNLS, NCLNLSR, NTLNLSQ, LNRECONS, LNREMULT, LNRENRES, LNATRES,
+     NETINCQ, ROA]
+  failure_fields: [CERT, NAME, FAILDATE, RESTYPE, RESTYPE1, CITY, PSTALP, QBFASSET, QBFDEP, COST]
+  institution_fields: [CERT, NAME, CITY, STALP, ACTIVE, ENDEFYMD]
+
+# ---- METHOD ----------------------------------------------------------------
+method:
+  reporting_lag_days: 60         # a report is treated as public this long after quarter-end
+  peer_groups:                   # total assets, thousands of dollars, lower bound inclusive
+    - {id: 1, label: "Under $100M",  min: 0,        max: 100000}
+    - {id: 2, label: "$100M-$300M",  min: 100000,   max: 300000}
+    - {id: 3, label: "$300M-$1B",    min: 300000,   max: 1000000}
+    - {id: 4, label: "$1B-$10B",     min: 1000000,  max: 10000000}
+    - {id: 5, label: "$10B and over", min: 10000000, max: null}
+  min_peer_size: 30              # smaller groups are merged with the next size down
+  categories:                    # min_metrics: how many must be present to score the category
+    capital:   {label: "Capital",            weight: 0.2, min_metrics: 1}
+    liquidity: {label: "Liquidity",          weight: 0.2, min_metrics: 2}
+    rate:      {label: "Interest rate risk", weight: 0.2, min_metrics: 1}
+    credit:    {label: "Credit",             weight: 0.2, min_metrics: 2}
+    earnings:  {label: "Earnings and growth", weight: 0.2, min_metrics: 2}
+  min_categories: 4              # of 5; fewer means no total score
+  # riskier: high | low | two_sided (distance from the peer median, either way)
+  metrics:
+    equity_assets:       {category: capital,   riskier: low}
+    leverage_ratio:      {category: capital,   riskier: low}
+    uninsured_share:     {category: liquidity, riskier: high}
+    cash_sec_assets:     {category: liquidity, riskier: low}
+    loans_deposits:      {category: liquidity, riskier: high}
+    unrealized_loss_eq:  {category: rate,      riskier: high}
+    noncurrent_loans:    {category: credit,    riskier: high}
+    net_chargeoffs:      {category: credit,    riskier: high}
+    cre_capital:         {category: credit,    riskier: high}
+    roa:                 {category: earnings,  riskier: low}
+    asset_growth:        {category: earnings,  riskier: high}
+    deposit_growth:      {category: earnings,  riskier: high}
+  backtest:
+    horizons_quarters: [4, 8]
+    flag_rates: [0.05, 0.10]
+    development_end: 2019-12-31  # failures up to here may inform the method
+    holdout_start: 2020-01-01
+  challenger:
+    first_validation_asof: 2010-01-01
+    l2_C: 1.0
+    # Adoption rule, written before any result was seen (docs/DECISIONS.md D-010)
+    adopt_min_recall_gain: 0.05
+    adopt_ci_level: 0.95
+    bootstrap_draws: 1000
+    seed: 20260101
