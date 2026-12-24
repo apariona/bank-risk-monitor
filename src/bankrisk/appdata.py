@@ -41,7 +41,7 @@ def export(db_path=DB_PATH, log=print) -> None:
                 SELECT cert, max(report_date) AS last_report, arg_max(name, report_date) AS filed_name,
                        arg_max(city, report_date) AS city, arg_max(state, report_date) AS state,
                        arg_max(assets_k, report_date) AS assets_k,
-                       string_agg(DISTINCT name, ' | ') AS names
+                       string_agg(DISTINCT name, ' | ' ORDER BY name) AS names
                 FROM metrics WHERE report_date >= (SELECT score_from FROM cfg_param) GROUP BY cert)
             SELECT l.cert, coalesce(i.name, l.filed_name) AS name, l.names, l.city, l.state,
                    CAST(l.assets_k AS BIGINT) AS assets_k, l.last_report, f.fail_date,
