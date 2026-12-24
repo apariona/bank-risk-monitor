@@ -1,0 +1,628 @@
+{
+  "period": {
+    "failures_from": "2005-01-01",
+    "failures_through": "2019-12-31"
+  },
+  "sources": {
+    "financials": {
+      "records": 599973,
+      "index_created": "2026-11-19T16:41:28Z",
+      "downloaded_at": "2026-12-24T03:11:48+00:00"
+    },
+    "failures": {
+      "records": 569,
+      "index_created": "2026-12-07T19:29:29Z",
+      "downloaded_at": "2026-12-24T03:11:48+00:00"
+    },
+    "institutions": {
+      "records": 27839,
+      "index_created": "2026-12-18T12:55:37Z",
+      "downloaded_at": "2026-12-24T03:11:52+00:00"
+    }
+  },
+  "growth_choice": {
+    "options": {
+      "high": {
+        "bank_quarter_recall_at_5pct": [
+          0.4415218412400188,
+          0.3572436500470367
+        ],
+        "average": 0.3993827456435277
+      },
+      "two_sided": {
+        "bank_quarter_recall_at_5pct": [
+          0.6284640676373885,
+          0.48047977422389465
+        ],
+        "average": 0.5544719209306416
+      }
+    },
+    "chosen": "two_sided",
+    "configured": "two_sided"
+  },
+  "results": [
+    {
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 498,
+      "caught_share": 0.930841121495327,
+      "caught_ci95": [
+        0.9061275864494738,
+        0.949411630887468
+      ],
+      "caught_at_last_report": 497,
+      "median_warning_months": 9.560574948665298,
+      "asof_dates": 55,
+      "bank_quarters": 400189,
+      "failing_bank_quarters": 2129,
+      "flagged_bank_quarters": 20036,
+      "true_alarms": 1593,
+      "false_alarms": 18443,
+      "precision": 0.07950688760231583,
+      "base_rate": 0.005319986306470193,
+      "bank_quarter_recall": 0.7482386096759042,
+      "banks_flagged": 2680,
+      "banks_flagged_that_failed": 501
+    },
+    {
+      "method": "equity_assets",
+      "horizon_quarters": 4,
+      "flag_rate": 0.1,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 507,
+      "caught_share": 0.9476635514018692,
+      "caught_ci95": [
+        0.9253993510525678,
+        0.9635448682628232
+      ],
+      "caught_at_last_report": 504,
+      "median_warning_months": 9.82340862422998,
+      "asof_dates": 55,
+      "bank_quarters": 400189,
+      "failing_bank_quarters": 2129,
+      "flagged_bank_quarters": 40043,
+      "true_alarms": 1705,
+      "false_alarms": 38338,
+      "precision": 0.042579227330619585,
+      "base_rate": 0.005319986306470193,
+      "bank_quarter_recall": 0.8008454673555659,
+      "banks_flagged": 3951,
+      "banks_flagged_that_failed": 510
+    },
+    {
+      "method": "equity_assets",
+      "horizon_quarters": 8,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 499,
+      "caught_share": 0.9327102803738317,
+      "caught_ci95": [
+        0.9082490073414323,
+        0.951001876882004
+      ],
+      "caught_at_last_report": 497,
+      "median_warning_months": 11.46611909650924,
+      "asof_dates": 51,
+      "bank_quarters": 378095,
+      "failing_bank_quarters": 4252,
+      "flagged_bank_quarters": 18930,
+      "true_alarms": 2240,
+      "false_alarms": 16690,
+      "precision": 0.11833069202324353,
+      "base_rate": 0.01124585091048546,
+      "bank_quarter_recall": 0.5268109125117592,
+      "banks_flagged": 2617,
+      "banks_flagged_that_failed": 501
+    },
+    {
+      "method": "equity_assets",
+      "horizon_quarters": 8,
+      "flag_rate": 0.1,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 509,
+      "caught_share": 0.9514018691588785,
+      "caught_ci95": [
+        0.9297452282181464,
+        0.966622324870233
+      ],
+      "caught_at_last_report": 504,
+      "median_warning_months": 14.685831622176591,
+      "asof_dates": 51,
+      "bank_quarters": 378095,
+      "failing_bank_quarters": 4252,
+      "flagged_bank_quarters": 37832,
+      "true_alarms": 2570,
+      "false_alarms": 35262,
+      "precision": 0.06793190949460774,
+      "base_rate": 0.01124585091048546,
+      "bank_quarter_recall": 0.6044214487300094,
+      "banks_flagged": 3889,
+      "banks_flagged_that_failed": 510
+    },
+    {
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 472,
+      "caught_share": 0.8822429906542056,
+      "caught_ci95": [
+        0.8521670519099096,
+        0.9068688263781801
+      ],
+      "caught_at_last_report": 397,
+      "median_warning_months": 9.593429158110883,
+      "asof_dates": 55,
+      "bank_quarters": 400189,
+      "failing_bank_quarters": 2129,
+      "flagged_bank_quarters": 20036,
+      "true_alarms": 1338,
+      "false_alarms": 18698,
+      "precision": 0.06677979636654023,
+      "base_rate": 0.005319986306470193,
+      "bank_quarter_recall": 0.6284640676373885,
+      "banks_flagged": 3240,
+      "banks_flagged_that_failed": 492
+    },
+    {
+      "method": "score",
+      "horizon_quarters": 4,
+      "flag_rate": 0.1,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 515,
+      "caught_share": 0.9626168224299065,
+      "caught_ci95": [
+        0.9429657082190485,
+        0.975671846188297
+      ],
+      "caught_at_last_report": 483,
+      "median_warning_months": 10.283367556468173,
+      "asof_dates": 55,
+      "bank_quarters": 400189,
+      "failing_bank_quarters": 2129,
+      "flagged_bank_quarters": 40043,
+      "true_alarms": 1746,
+      "false_alarms": 38297,
+      "precision": 0.043603126638863225,
+      "base_rate": 0.005319986306470193,
+      "bank_quarter_recall": 0.8201033348990137,
+      "banks_flagged": 4674,
+      "banks_flagged_that_failed": 522
+    },
+    {
+      "method": "score",
+      "horizon_quarters": 8,
+      "flag_rate": 0.05,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 481,
+      "caught_share": 0.8990654205607477,
+      "caught_ci95": [
+        0.8706267383973744,
+        0.9218141418691642
+      ],
+      "caught_at_last_report": 397,
+      "median_warning_months": 14.718685831622176,
+      "asof_dates": 51,
+      "bank_quarters": 378095,
+      "failing_bank_quarters": 4252,
+      "flagged_bank_quarters": 18930,
+      "true_alarms": 2043,
+      "false_alarms": 16887,
+      "precision": 0.10792393026941363,
+      "base_rate": 0.01124585091048546,
+      "bank_quarter_recall": 0.48047977422389465,
+      "banks_flagged": 3146,
+      "banks_flagged_that_failed": 492
+    },
+    {
+      "method": "score",
+      "horizon_quarters": 8,
+      "flag_rate": 0.1,
+      "failures": 535,
+      "failures_scored": 535,
+      "caught": 517,
+      "caught_share": 0.9663551401869159,
+      "caught_ci95": [
+        0.947447072967411,
+        0.9786138152129232
+      ],
+      "caught_at_last_report": 483,
+      "median_warning_months": 19.548254620123203,
+      "asof_dates": 51,
+      "bank_quarters": 378095,
+      "failing_bank_quarters": 4252,
+      "flagged_bank_quarters": 37832,
+      "true_alarms": 2831,
+      "false_alarms": 35001,
+      "precision": 0.0748308310425037,
+      "base_rate": 0.01124585091048546,
+      "bank_quarter_recall": 0.6658043273753528,
+      "banks_flagged": 4556,
+      "banks_flagged_that_failed": 522
+    }
+  ],
+  "challenger": {
+    "validation": [
+      {
+        "method": "score",
+        "horizon_quarters": 4,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 297,
+        "caught_share": 0.8608695652173913,
+        "caught_ci95": [
+          0.820361562222331,
+          0.8934297422817874
+        ],
+        "caught_at_last_report": 269,
+        "median_warning_months": 8.180698151950718,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 11965,
+        "true_alarms": 773,
+        "false_alarms": 11192,
+        "precision": 0.06460509820309235,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.7091743119266055,
+        "banks_flagged": 2096,
+        "banks_flagged_that_failed": 303
+      },
+      {
+        "method": "score",
+        "horizon_quarters": 4,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 330,
+        "caught_share": 0.9565217391304348,
+        "caught_ci95": [
+          0.9295117542468346,
+          0.97347724542705
+        ],
+        "caught_at_last_report": 318,
+        "median_warning_months": 9.363449691991786,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 23915,
+        "true_alarms": 980,
+        "false_alarms": 22935,
+        "precision": 0.0409784653982856,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.8990825688073395,
+        "banks_flagged": 3241,
+        "banks_flagged_that_failed": 333
+      },
+      {
+        "method": "equity_assets",
+        "horizon_quarters": 4,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 337,
+        "caught_share": 0.9768115942028985,
+        "caught_ci95": [
+          0.954917599272302,
+          0.9882042448315329
+        ],
+        "caught_at_last_report": 337,
+        "median_warning_months": 9.100616016427105,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 11965,
+        "true_alarms": 996,
+        "false_alarms": 10969,
+        "precision": 0.08324279147513582,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.9137614678899083,
+        "banks_flagged": 1620,
+        "banks_flagged_that_failed": 337
+      },
+      {
+        "method": "equity_assets",
+        "horizon_quarters": 4,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 338,
+        "caught_share": 0.9797101449275363,
+        "caught_ci95": [
+          0.9587175185886462,
+          0.9901375890051819
+        ],
+        "caught_at_last_report": 338,
+        "median_warning_months": 9.330595482546201,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 23915,
+        "true_alarms": 1018,
+        "false_alarms": 22897,
+        "precision": 0.042567426301484426,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.9339449541284404,
+        "banks_flagged": 2689,
+        "banks_flagged_that_failed": 339
+      },
+      {
+        "method": "logistic_4q",
+        "horizon_quarters": 4,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 331,
+        "caught_share": 0.9594202898550724,
+        "caught_ci95": [
+          0.9330461810489852,
+          0.9756760821148922
+        ],
+        "caught_at_last_report": 330,
+        "median_warning_months": 9.363449691991786,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 11965,
+        "true_alarms": 1000,
+        "false_alarms": 10965,
+        "precision": 0.08357709987463435,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.9174311926605505,
+        "banks_flagged": 1565,
+        "banks_flagged_that_failed": 331
+      },
+      {
+        "method": "logistic_4q",
+        "horizon_quarters": 4,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 336,
+        "caught_share": 0.9739130434782609,
+        "caught_ci95": [
+          0.951172527264142,
+          0.9862160533497002
+        ],
+        "caught_at_last_report": 336,
+        "median_warning_months": 9.593429158110883,
+        "asof_dates": 36,
+        "bank_quarters": 238996,
+        "failing_bank_quarters": 1090,
+        "flagged_bank_quarters": 23915,
+        "true_alarms": 1046,
+        "false_alarms": 22869,
+        "precision": 0.043738239598578296,
+        "base_rate": 0.00456074578654036,
+        "bank_quarter_recall": 0.9596330275229358,
+        "banks_flagged": 2618,
+        "banks_flagged_that_failed": 336
+      },
+      {
+        "method": "score",
+        "horizon_quarters": 8,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 302,
+        "caught_share": 0.8753623188405797,
+        "caught_ci95": [
+          0.8363212933811158,
+          0.906136328572967
+        ],
+        "caught_at_last_report": 269,
+        "median_warning_months": 10.283367556468173,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 10859,
+        "true_alarms": 1100,
+        "false_alarms": 9759,
+        "precision": 0.10129846210516621,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.6512729425695678,
+        "banks_flagged": 1972,
+        "banks_flagged_that_failed": 303
+      },
+      {
+        "method": "score",
+        "horizon_quarters": 8,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 331,
+        "caught_share": 0.9594202898550724,
+        "caught_ci95": [
+          0.9330461810489852,
+          0.9756760821148922
+        ],
+        "caught_at_last_report": 318,
+        "median_warning_months": 11.170431211498974,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 21704,
+        "true_alarms": 1423,
+        "false_alarms": 20281,
+        "precision": 0.06556395134537413,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.84251036116045,
+        "banks_flagged": 3081,
+        "banks_flagged_that_failed": 333
+      },
+      {
+        "method": "equity_assets",
+        "horizon_quarters": 8,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 336,
+        "caught_share": 0.9739130434782609,
+        "caught_ci95": [
+          0.951172527264142,
+          0.9862160533497002
+        ],
+        "caught_at_last_report": 336,
+        "median_warning_months": 9.560574948665298,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 10859,
+        "true_alarms": 1388,
+        "false_alarms": 9471,
+        "precision": 0.12782024127451883,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.8217880402605092,
+        "banks_flagged": 1540,
+        "banks_flagged_that_failed": 337
+      },
+      {
+        "method": "equity_assets",
+        "horizon_quarters": 8,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 338,
+        "caught_share": 0.9797101449275363,
+        "caught_ci95": [
+          0.9587175185886462,
+          0.9901375890051819
+        ],
+        "caught_at_last_report": 337,
+        "median_warning_months": 10.809034907597535,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 21704,
+        "true_alarms": 1482,
+        "false_alarms": 20222,
+        "precision": 0.06828234426833764,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.8774422735346359,
+        "banks_flagged": 2597,
+        "banks_flagged_that_failed": 339
+      },
+      {
+        "method": "logistic_8q",
+        "horizon_quarters": 8,
+        "flag_rate": 0.05,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 297,
+        "caught_share": 0.8608695652173913,
+        "caught_ci95": [
+          0.820361562222331,
+          0.8934297422817874
+        ],
+        "caught_at_last_report": 290,
+        "median_warning_months": 10.513347022587268,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 10859,
+        "true_alarms": 1203,
+        "false_alarms": 9656,
+        "precision": 0.11078368173864997,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.7122557726465364,
+        "banks_flagged": 1536,
+        "banks_flagged_that_failed": 297
+      },
+      {
+        "method": "logistic_8q",
+        "horizon_quarters": 8,
+        "flag_rate": 0.1,
+        "failures": 345,
+        "failures_scored": 345,
+        "caught": 329,
+        "caught_share": 0.9536231884057971,
+        "caught_ci95": [
+          0.9260010678052077,
+          0.9712546683786838
+        ],
+        "caught_at_last_report": 326,
+        "median_warning_months": 11.40041067761807,
+        "asof_dates": 32,
+        "bank_quarters": 216902,
+        "failing_bank_quarters": 1689,
+        "flagged_bank_quarters": 21704,
+        "true_alarms": 1454,
+        "false_alarms": 20250,
+        "precision": 0.066992259491338,
+        "base_rate": 0.007786926814874921,
+        "bank_quarter_recall": 0.8608644168146833,
+        "banks_flagged": 2582,
+        "banks_flagged_that_failed": 329
+      }
+    ],
+    "gains": [
+      {
+        "versus": "score",
+        "horizon_quarters": 4,
+        "flag_rate": 0.05,
+        "failed_banks": 345,
+        "recall_logistic_4q": 0.9174311926605505,
+        "recall_score": 0.7091743119266055,
+        "gain": 0.20825688073394497,
+        "ci": [
+          0.17310171100348043,
+          0.245250165855816
+        ]
+      },
+      {
+        "versus": "equity_assets",
+        "horizon_quarters": 4,
+        "flag_rate": 0.05,
+        "failed_banks": 345,
+        "recall_logistic_4q": 0.9174311926605505,
+        "recall_equity_assets": 0.9137614678899083,
+        "gain": 0.003669724770642202,
+        "ci": [
+          -0.01842309082459854,
+          0.025348019796486782
+        ]
+      },
+      {
+        "versus": "score",
+        "horizon_quarters": 8,
+        "flag_rate": 0.05,
+        "failed_banks": 345,
+        "recall_logistic_8q": 0.7122557726465364,
+        "recall_score": 0.6512729425695678,
+        "gain": 0.06098283007696862,
+        "ci": [
+          0.029753584041032545,
+          0.09297158914583166
+        ]
+      },
+      {
+        "versus": "equity_assets",
+        "horizon_quarters": 8,
+        "flag_rate": 0.05,
+        "failed_banks": 345,
+        "recall_logistic_8q": 0.7122557726465364,
+        "recall_equity_assets": 0.8217880402605092,
+        "gain": -0.10953226761397276,
+        "ci": [
+          -0.1497868283381411,
+          -0.07230860088326141
+        ]
+      }
+    ],
+    "clears_bar_against": {
+      "score": true,
+      "equity_assets": false
+    },
+    "adopted": false
+  }
+}

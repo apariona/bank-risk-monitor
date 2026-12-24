@@ -11,6 +11,7 @@ import warnings
 
 import numpy as np
 import pandas as pd
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 
 from .backtest import add_quarters
@@ -42,10 +43,10 @@ def training_rows(df: pd.DataFrame, horizon: int, known_on) -> pd.DataFrame:
     return t
 
 
-def fit(train: pd.DataFrame, metrics: list[str], C: float) -> LogisticRegression:
-    model = LogisticRegression(C=C, max_iter=2000)
+def fit(train: pd.DataFrame, metrics: list[str], alpha: float) -> LogisticRegression:
+    model = LogisticRegression(alpha=alpha, max_iter=2000)
     with warnings.catch_warnings():
-        warnings.simplefilter("error")          # a non-converged fit must not pass quietly
+        warnings.simplefilter("error", ConvergenceWarning)  # a non-converged fit must not pass quietly
         model.fit(design(train, metrics), train["y"])
     return model
 
@@ -54,7 +55,7 @@ def predict(model, df: pd.DataFrame, metrics: list[str]) -> np.ndarray:
     return model.decision_function(design(df, metrics))
 
 
-def walk_forward(df: pd.DataFrame, metrics: list[str], horizon: int, C: float,
+def walk_forward(df: pd.DataFrame, metrics: list[str], horizon: int, alpha: float,
                  first_asof, last_asof) -> pd.DataFrame:
     """Score each as-of year with a model fitted only on outcomes known at the start of it."""
     out = []
@@ -63,6 +64,6 @@ def walk_forward(df: pd.DataFrame, metrics: list[str], horizon: int, C: float,
         train = training_rows(df, horizon, f"{year}-01-01")
         if train["y"].sum() == 0:
             raise RuntimeError(f"No known failures to learn from before {year}")
-        model = fit(train, metrics, C)
+        model = fit(train, metrics, alpha)
         out.append(block[["cert", "report_date"]].assign(risk=predict(model, block, metrics)))
     return pd.concat(out, ignore_index=True)

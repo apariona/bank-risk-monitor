@@ -49,7 +49,7 @@ def failure_table(flags: pd.DataFrame, failures: pd.DataFrame, horizon: int, rat
     out["caught"] = out["quarters_flagged"] > 0
     out["warning_months"] = (out["fail_date"] - first_flag).dt.days / 30.4375
     last = f.sort_values("as_of").groupby("cert").tail(1).set_index("cert")
-    out["flagged_at_last_report"] = last["flagged"].reindex(out.index).fillna(False).astype(bool)
+    out["flagged_at_last_report"] = last["flagged"].astype(int).reindex(out.index).fillna(0) > 0
     return out.reset_index()
 
 

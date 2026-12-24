@@ -1,0 +1,87 @@
+{
+  "first_quarter": "2005-03-31",
+  "last_quarter": "2026-09-30",
+  "bank_quarters": 556280,
+  "banks": 9687,
+  "scored_bank_quarters": 555296,
+  "invalid_uninsured_share_set_missing": 76,
+  "missing_percent": {
+    "equity_assets": {
+      "all": 0.0,
+      "before_2012": 0.0,
+      "since_2012": 0.0
+    },
+    "leverage_ratio": {
+      "all": 0.0,
+      "before_2012": 0.0,
+      "since_2012": 0.0
+    },
+    "uninsured_share": {
+      "all": 0.02,
+      "before_2012": 0.02,
+      "since_2012": 0.01
+    },
+    "cash_sec_assets": {
+      "all": 0.0,
+      "before_2012": 0.0,
+      "since_2012": 0.0
+    },
+    "loans_deposits": {
+      "all": 0.0,
+      "before_2012": 0.0,
+      "since_2012": 0.0
+    },
+    "unrealized_loss_eq": {
+      "all": 4.02,
+      "before_2012": 9.64,
+      "since_2012": 0.0
+    },
+    "noncurrent_loans": {
+      "all": 0.73,
+      "before_2012": 0.74,
+      "since_2012": 0.71
+    },
+    "net_chargeoffs": {
+      "all": 1.25,
+      "before_2012": 1.94,
+      "since_2012": 0.77
+    },
+    "cre_capital": {
+      "all": 0.0,
+      "before_2012": 0.0,
+      "since_2012": 0.0
+    },
+    "roa": {
+      "all": 0.6,
+      "before_2012": 1.3,
+      "since_2012": 0.1
+    },
+    "asset_growth": {
+      "all": 0.6,
+      "before_2012": 1.3,
+      "since_2012": 0.1
+    },
+    "deposit_growth": {
+      "all": 0.6,
+      "before_2012": 1.3,
+      "since_2012": 0.1
+    }
+  },
+  "sources": {
+    "financials": {
+      "records": 599973,
+      "index_created": "2026-11-19T16:41:28Z",
+      "downloaded_at": "2026-12-24T03:11:48+00:00"
+    },
+    "failures": {
+      "records": 569,
+      "index_created": "2026-12-07T19:29:29Z",
+      "downloaded_at": "2026-12-24T03:11:48+00:00"
+    },
+    "institutions": {
+      "records": 27839,
+      "index_created": "2026-12-18T12:55:37Z",
+      "downloaded_at": "2026-12-24T03:11:52+00:00"
+    }
+  }
+}

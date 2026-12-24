@@ -1,16 +1,41 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
+import sys
 
-from .config import load_config
+from .config import DB_PATH, ROOT, load_config
 
 
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(prog="run.py", description="Bank Risk Monitor")
     sub = p.add_subparsers(dest="cmd", required=True)
-    d = sub.add_parser("download", help="download raw data only")
-    d.add_argument("--force", action="store_true", help="re-download quarters already cached")
+    r = sub.add_parser("refresh", help="download new FDIC data and rebuild everything the app reads")
+    r.add_argument("--force", action="store_true", help="re-download quarters already cached")
+    sub.add_parser("build", help="rebuild from data already downloaded")
+    b = sub.add_parser("backtest", help="run the development and holdout backtests")
+    b.add_argument("--development-only", action="store_true")
+    sub.add_parser("freeze", help="record the method hash that unlocks the holdout (one time)")
+    sub.add_parser("app", help="open the app")
     a = p.parse_args(argv)
-    if a.cmd == "download":
+    config = load_config()
+
+    if a.cmd == "refresh":
         from .fdic import download
-        download(load_config(), force=a.force)
+        download(config, force=a.force)
+    if a.cmd in ("refresh", "build"):
+        from .build import build
+        build(config)
+    if a.cmd == "backtest":
+        if not DB_PATH.exists():
+            raise SystemExit("No database yet. Run `python run.py refresh` first (a few minutes).")
+        from .development import run_development
+        run_development(config)
+        if not a.development_only:
+            from .holdout import run_holdout
+            run_holdout(config)
+    if a.cmd == "freeze":
+        from .freeze import freeze
+        print(freeze(config))
+    if a.cmd == "app":
+        subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "app.py")], check=False)

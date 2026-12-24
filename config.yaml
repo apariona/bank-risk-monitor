@@ -50,8 +50,8 @@ method:
     net_chargeoffs:      {category: credit,    riskier: high}
     cre_capital:         {category: credit,    riskier: high}
     roa:                 {category: earnings,  riskier: low}
-    asset_growth:        {category: earnings,  riskier: high}
-    deposit_growth:      {category: earnings,  riskier: high}
+    asset_growth:        {category: earnings,  riskier: two_sided}   # chosen on development data, D-011
+    deposit_growth:      {category: earnings,  riskier: two_sided}
   backtest:
     horizons_quarters: [4, 8]
     flag_rates: [0.05, 0.10]
@@ -59,8 +59,9 @@ method:
     holdout_start: 2020-01-01
   challenger:
     first_validation_asof: 2010-01-01
-    l2_C: 1.0
-    # Adoption rule, written before any result was seen (docs/DECISIONS.md D-010)
+    l2_alpha: 1.0                # ridge penalty (scikit-learn: alpha = 1 / C)
+    # Adoption rule: docs/DECISIONS.md D-010 (written before results) and D-019 (added after
+    # development results, before the holdout: it must also clear the bar against the baseline)
     adopt_min_recall_gain: 0.05
     adopt_ci_level: 0.95
     bootstrap_draws: 1000

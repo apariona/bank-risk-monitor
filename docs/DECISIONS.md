@@ -42,3 +42,15 @@ Choices made while building this project, in order. Each says what was chosen, w
 **D-017. Baseline.** Rank all banks by equity/assets, lowest first, ignoring size. Same eligible banks, dates and flag counts as the score.
 
 **D-018. Holdout boundaries.** The holdout is failures from 2020-01-01. For those failures, flags on as-of dates in 2018 and 2019 inside the warning window count, since that is what a user would have seen. Precision and false alarms use as-of dates from 2020-01-01 whose full window ends by the date of the failures data.
+
+## After development results, before the holdout
+
+**D-019. The logistic challenger is not adopted, and the D-010 rule was tightened to say so.** On validation the challenger cleared the D-010 bar against the main score at both horizons. But D-010 only compared it with the score. Against the one-ratio baseline it was level at 4 quarters and clearly worse at 8 (`outputs/backtest_development.json`). A model that needs twelve ratios to lose to one has not clearly won, so the same bar is now required against the baseline as well, and the challenger fails it. This is a change of rule after seeing development results. It was made before the holdout was opened, it can only make adoption harder, and the challenger is still run on the holdout and reported. *Worth reviewing.*
+
+**D-020. Growth is measured as distance from the peer median, in both directions** (candidate B of D-011). It won on development data: average bank-quarter recall at the 5% flag rate was 55% against 40% for "high growth is risky" (`growth_choice` in `outputs/backtest_development.json`). The first complete run, with candidate A, is kept in `outputs/development_growth_high_run.json`.
+
+**D-021. The main score is kept even though the baseline beat it on development data.** Ranking by equity/assets alone caught more of the 2005-2019 failures at the 5% flag rate than the twelve-ratio score did. The weights were not re-tuned to close the gap: equal weights were fixed in advance, and tuning them to a credit crisis would build that crisis into the score. The weaker result is reported as it is.
+
+**D-022. Scores are rounded to six decimals before ranking.** Tests showed that floating-point summation order could reorder tied banks between runs. Fixed before the freeze.
+
+**D-023. Method frozen.** `docs/method_freeze.json` holds a hash of the method settings, every SQL file and the backtest code. The holdout code refuses to run if any of them changes. The holdout code was first exercised on a stand-in window (2016-2019), which is entirely development data.
