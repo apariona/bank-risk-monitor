@@ -27,7 +27,7 @@ def freeze(config: dict) -> dict:
                          "docs/DECISIONS.md, keep the old outputs, and delete docs/method_freeze.json by hand.")
     record = {"method_sha256": method_hash(config),
               "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    FREEZE_FILE.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    FREEZE_FILE.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8", newline="\n")
     return record
 
 

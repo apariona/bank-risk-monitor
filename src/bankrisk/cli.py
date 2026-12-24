@@ -16,6 +16,7 @@ def main(argv=None) -> None:
     b = sub.add_parser("backtest", help="run the development and holdout backtests")
     b.add_argument("--development-only", action="store_true")
     sub.add_parser("freeze", help="record the method hash that unlocks the holdout (one time)")
+    sub.add_parser("report", help="rewrite the numbers in the docs from outputs/")
     sub.add_parser("app", help="open the app")
     a = p.parse_args(argv)
     config = load_config()
@@ -26,6 +27,8 @@ def main(argv=None) -> None:
     if a.cmd in ("refresh", "build"):
         from .build import build
         build(config)
+        from .appdata import export
+        export()
     if a.cmd == "backtest":
         if not DB_PATH.exists():
             raise SystemExit("No database yet. Run `python run.py refresh` first (a few minutes).")
@@ -34,8 +37,13 @@ def main(argv=None) -> None:
         if not a.development_only:
             from .holdout import run_holdout
             run_holdout(config)
+            from .report import render
+            render()
     if a.cmd == "freeze":
         from .freeze import freeze
         print(freeze(config))
+    if a.cmd == "report":
+        from .report import render
+        render()
     if a.cmd == "app":
         subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app" / "app.py")], check=False)

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import duckdb
 
-from .config import DB_PATH, OUTPUTS, RAW, SQL
+from .config import DB_PATH, OUTPUTS, RAW, ROOT, SQL, save
 
 TEXT_FIELDS = {"REPDTE", "NAME", "CITY", "STALP", "BKCLASS", "FAILDATE", "RESTYPE", "RESTYPE1", "PSTALP"}
 SQL_STEPS = ["01_staging.sql", "02_metrics.sql", "03_peer_groups.sql",
@@ -108,6 +108,26 @@ def data_quality(con) -> dict:
     }
 
 
+def verify(con) -> tuple[int, int]:
+    """Compare our figures with ones the FDIC and its Inspector General published in reports
+    (docs/published_figures.csv). A match means equal at the precision the report prints."""
+    OUTPUTS.mkdir(exist_ok=True)
+    src = (ROOT / "docs" / "published_figures.csv").as_posix()
+    df = con.execute(f"""
+        WITH ours AS (
+            SELECT m.cert, m.report_date, u.* FROM metrics m JOIN bank_quarter b USING (cert, report_date),
+            LATERAL (VALUES ('assets_m', ASSET / 1e3), ('deposits_m', DEP / 1e3), ('uninsured_m', DEPUNINS / 1e3),
+                ('uninsured_pct', uninsured_share), ('leverage_pct', leverage_ratio),
+                ('htm_fair_value_m', SCHF / 1e3), ('afs_fair_value_m', SCAF / 1e3),
+                ('securities_loss_m', (SCHA - SCHF + SCAA - SCAF) / 1e3)) u(item, ours))
+        SELECT p.bank, p.report_date, p.item, p.published, round(o.ours, 4) AS ours, p.decimals,
+               abs(o.ours - p.published) <= 0.5 * power(10, -p.decimals) + 1e-9 AS matches, p.source
+        FROM read_csv('{src}') p LEFT JOIN ours o USING (cert, report_date, item)
+        ORDER BY p.bank, p.report_date, p.item""").df()
+    df.to_csv(OUTPUTS / "verification.csv", index=False, lineterminator="\n")
+    return int(df["matches"].sum()), len(df)
+
+
 def build(config: dict, db_path: Path = DB_PATH, log=print) -> dict:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect(str(db_path))
@@ -120,8 +140,9 @@ def build(config: dict, db_path: Path = DB_PATH, log=print) -> dict:
         run_sql(con)
         check_integrity(con)
         dq = data_quality(con)
-        OUTPUTS.mkdir(exist_ok=True)
-        (OUTPUTS / "data_quality.json").write_text(json.dumps(dq, indent=2) + "\n", encoding="utf-8")
+        save("data_quality.json", dq)
+        n_ok, n_all = verify(con)
+        log(f"Published FDIC figures matched: {n_ok} of {n_all} (outputs/verification.csv)")
         log(f"Built {dq['bank_quarters']:,} bank-quarters for {dq['banks']:,} banks, "
             f"{dq['first_quarter']} to {dq['last_quarter']}")
         return dq

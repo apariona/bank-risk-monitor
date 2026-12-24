@@ -111,12 +111,20 @@ def download(config: dict, force: bool = False, log=print) -> None:
     log(f"Latest quarter available: {newest}. Quarters needed: {len(quarters)}")
     fields = ",".join(cfg["financial_fields"])
 
+    # Banks amend recent reports, so the last four quarters are fetched again if the cached
+    # copy is more than a day old. Older quarters stay cached unless --force is used.
+    recent = quarters[-4:]
+
+    def is_old(stem: str) -> bool:
+        done = RAW / "financials" / f"{stem}.complete.json"
+        return done.exists() and time.time() - done.stat().st_mtime > 86400
+
     def one(q: date) -> str:
         stem = q.strftime("%Y%m%d")
         n = fetch_all(session, "financials",
                       {"filters": f"REPDTE:{stem}", "fields": fields,
                        "sort_by": "CERT", "sort_order": "ASC"},
-                      RAW / "financials", stem, cfg, force)
+                      RAW / "financials", stem, cfg, force or (q in recent and is_old(stem)))
         return f"  {q}: {n:,} banks"
 
     (RAW / "financials").mkdir(parents=True, exist_ok=True)

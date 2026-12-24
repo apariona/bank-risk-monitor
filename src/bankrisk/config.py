@@ -22,4 +22,4 @@ def load_config(path: Path | None = None) -> dict:
 
 def save(name: str, obj) -> None:
     OUTPUTS.mkdir(exist_ok=True)
-    (OUTPUTS / name).write_text(json.dumps(obj, indent=2, default=str) + "\n", encoding="utf-8")
+    (OUTPUTS / name).write_text(json.dumps(obj, indent=2, default=str) + "\n", encoding="utf-8", newline="\n")

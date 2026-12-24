@@ -54,3 +54,15 @@ Choices made while building this project, in order. Each says what was chosen, w
 **D-022. Scores are rounded to six decimals before ranking.** Tests showed that floating-point summation order could reorder tied banks between runs. Fixed before the freeze.
 
 **D-023. Method frozen.** `docs/method_freeze.json` holds a hash of the method settings, every SQL file and the backtest code. The holdout code refuses to run if any of them changes. The holdout code was first exercised on a stand-in window (2016-2019), which is entirely development data.
+
+## After the holdout
+
+**D-024. No method change after the holdout.** The frozen method was run once on 2020-onward failures and the result was committed. Later reruns with the same data gave identical outputs. No bug affecting the results was found.
+
+**D-025. The FDIC news site was not used.** It answered automated requests with 403. Published figures were taken instead from FDIC and FDIC Inspector General reports hosted on sites that allow downloads (`docs/VERIFICATION.md`). Silicon Valley Bank was therefore not checked against an outside source.
+
+**D-026. Documents are generated from templates.** The README, final report and interview guide take their backtest and data figures from `outputs/`, and a test fails if they disagree.
+
+**D-027. No separate small-sample version was kept.** The full history downloaded in minutes, so the first working version already used all of it. The field checks were done on 12 sample quarters first.
+
+**D-028. No licence file.** Choosing a licence is the owner's decision. Without one, others may read the public code but have no permission to reuse it.
