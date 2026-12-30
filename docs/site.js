@@ -1,50 +1,48 @@
-// Draws the lead-time chart from the table beneath it, so both always show the same numbers.
+// The guessing game. The rounds come from outputs/game.json by way of the JSON block in the page.
 (function () {
-  const box = document.getElementById("lead"), table = document.getElementById("lead-data");
-  const total = Number(table.dataset.total);
-  const rows = [...table.tBodies[0].rows].map(r => [...r.cells].map(c => Number(c.textContent)));
-  const series = [{ name: "Score", css: "score", at: 1 }, { name: "Equity / assets", css: "ratio", at: 2 }];
-  const NS = "http://www.w3.org/2000/svg";
-  const add = (parent, tag, attrs, text) => {
-    const e = parent.appendChild(document.createElementNS(NS, tag));
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text !== undefined) e.textContent = text;
-    return e;
-  };
-  const tip = document.createElement("div");
-  tip.className = "tip";
-  tip.hidden = true;
+  const { rounds, cushion } = JSON.parse(document.getElementById("rounds").textContent);
+  const game = document.getElementById("game");
+  const LABELS = ["Cushion: what's left after paying everyone back", "Loans gone bad", "Profit over the year",
+    "Deposits too big to be insured", "Paper losses on bonds"];
+  const PER = ["of assets", "lent", "of assets", "deposited", "of cushion"];
+  let at = 0, right = 0;
 
-  function draw() {
-    const w = box.clientWidth, h = 320, m = { l: 40, r: w < 480 ? 14 : 116, t: 14, b: 46 };
-    const x = q => m.l + 10 + (8 - q) / 7 * (w - m.l - m.r - 20);
-    const y = v => m.t + (1 - v) * (h - m.t - m.b);
-    box.replaceChildren(tip);
-    const svg = add(box, "svg", { width: w, height: h, role: "img", "aria-label": "Line chart. The numbers are in the table below." });
-    for (const v of [0, .25, .5, .75, 1]) {
-      add(svg, "line", { x1: m.l, x2: w - m.r, y1: y(v), y2: y(v), class: "grid" });
-      add(svg, "text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, Math.round(v * 100) + "%");
+  const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const money = v => (v < 0 ? "\u2212" : "") + "$" + Math.abs(v).toFixed(2);
+
+  function play() {
+    const r = rounds[at], failedLeft = Math.random() < 0.5;
+    const cols = failedLeft ? [r.failed, r.open] : [r.open, r.failed];
+    const heads = ["Bank A", "Bank B"].map(n => el("th", { scope: "col" }, n));
+    const body = LABELS.map((l, i) => el("tr", {},
+      el("th", { scope: "row" }, l, el("small", {}, "per $100 " + PER[i])), ...cols.map(c => el("td", {}, money(c[i])))));
+    const buttons = ["Bank A", "Bank B"].map((n, i) => el("button", { type: "button", onclick: () => answer(i) }, n + " failed"));
+    const after = el("div", { className: "after" });
+    after.setAttribute("aria-live", "polite");
+    game.replaceChildren(
+      el("p", { className: "count" }, `Round ${at + 1} of ${rounds.length}, reports from ${r.when}`),
+      el("table", {}, el("thead", {}, el("tr", {}, el("td"), ...heads)), el("tbody", {}, ...body)),
+      el("div", { className: "picks" }, ...buttons), after);
+
+    function answer(i) {
+      const ok = (i === 0) === failedLeft;
+      right += ok;
+      buttons.forEach(b => b.remove());
+      heads.forEach((h, k) => h.append(el("span", (k === 0) === failedLeft ? { className: "stamp" } : { className: "open" },
+        (k === 0) === failedLeft ? "Failed" : "Still open")));
+      const last = at === rounds.length - 1;
+      const next = el("button", { type: "button", onclick: last ? finish : () => { at++; play(); } }, last ? "See how you did" : "Next pair");
+      after.append(el("p", {}, el("b", {}, ok ? "Yes. " : "No, the other one. "), `${r.story} Closed ${r.closed}.`), next);
+      next.focus({ preventScroll: true });
     }
-    rows.forEach(r => add(svg, "text", { x: x(r[0]), y: h - m.b + 20, "text-anchor": "middle" }, r[0]));
-    add(svg, "text", { x: (m.l + w - m.r) / 2, y: h - 6, "text-anchor": "middle" }, "Quarters before failure");
-    const cross = add(svg, "line", { y1: m.t, y2: h - m.b, class: "cross", visibility: "hidden" });
-    for (const s of series) {
-      add(svg, "polyline", { points: rows.map(r => x(r[0]) + "," + y(r[s.at] / total)).join(" "), class: "line " + s.css });
-      rows.forEach(r => add(svg, "circle", { cx: x(r[0]), cy: y(r[s.at] / total), r: 4.5, class: "dot " + s.css }));
-      const last = rows.find(r => r[0] === 1);
-      if (w >= 480) add(svg, "text", { x: x(1) + 12, y: y(last[s.at] / total) + 4, class: "label" }, s.name);
-    }
-    svg.addEventListener("pointermove", e => {
-      const px = e.clientX - svg.getBoundingClientRect().left;
-      const r = rows.reduce((a, b) => Math.abs(x(b[0]) - px) < Math.abs(x(a[0]) - px) ? b : a);
-      cross.setAttribute("x1", x(r[0])); cross.setAttribute("x2", x(r[0])); cross.setAttribute("visibility", "visible");
-      tip.hidden = false;
-      tip.replaceChildren(...[`${r[0]} quarter${r[0] > 1 ? "s" : ""} before`, ...series.map(s => `${s.name}: ${r[s.at]} of ${total}`)]
-        .map(t => Object.assign(document.createElement("div"), { textContent: t })));
-      tip.style.left = Math.min(Math.max(x(r[0]) - tip.offsetWidth / 2, 0), w - tip.offsetWidth) + "px";
-    });
-    svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
   }
-  let width = 0;
-  new ResizeObserver(() => { if (box.clientWidth !== width) { width = box.clientWidth; draw(); } }).observe(box);
+
+  function finish() {
+    const line = right > cushion ? `Always picking the thinner cushion gets ${cushion}, so you beat it.`
+      : right === cushion ? `So does always picking the thinner cushion.` : `Always picking the thinner cushion gets ${cushion}.`;
+    game.className = "done";
+    game.replaceChildren(el("p", { className: "score" }, `You got ${right} of ${rounds.length}.`), el("p", {}, line + " " + game.dataset.all),
+      el("button", { type: "button", onclick: () => { at = right = 0; game.className = ""; play(); } }, "Play again"));
+  }
+  play();
 })();

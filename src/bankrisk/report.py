@@ -18,8 +18,11 @@ from .site import site_values
 TARGETS = {"index.html": ROOT / "docs" / "index.html",
            "README.md": ROOT / "README.md",
            "FINAL_REPORT.md": ROOT / "docs" / "FINAL_REPORT.md",
+           "METHOD.md": ROOT / "docs" / "METHOD.md",
            "RESULTS.md": ROOT / "docs" / "RESULTS.md",
            "INTERVIEW_GUIDE.md": ROOT / "docs" / "INTERVIEW_GUIDE.md"}
+# The final report and interview guide are private notes, kept out of git, so a fresh copy does not have them.
+TARGETS = {k: v for k, v in TARGETS.items() if (ROOT / "docs" / "templates" / k).exists()}
 NAMES = {"score": "Peer score", "equity_assets": "Equity / assets only",
          "logistic_4q": "Logistic regression", "logistic_8q": "Logistic regression"}
 
@@ -159,6 +162,5 @@ def render_text(name: str, v: dict[str, str] | None = None) -> str:
 def render(log=print) -> None:
     v = values()
     for name, path in TARGETS.items():
-        if (ROOT / "docs" / "templates" / name).exists():
-            path.write_text(render_text(name, v), encoding="utf-8", newline="\n")
-            log(f"  wrote {path.relative_to(ROOT)}")
+        path.write_text(render_text(name, v), encoding="utf-8", newline="\n")
+        log(f"  wrote {path.relative_to(ROOT)}")

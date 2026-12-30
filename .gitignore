@@ -6,3 +6,10 @@ data/raw/
 data/work/
 .streamlit/secrets.toml
 *.log
+
+# Private notes: kept on this computer only
+PROGRESS.md
+docs/FINAL_REPORT.md
+docs/INTERVIEW_GUIDE.md
+docs/templates/FINAL_REPORT.md
+docs/templates/INTERVIEW_GUIDE.md

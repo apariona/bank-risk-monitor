@@ -39,6 +39,8 @@ def main(argv=None) -> None:
             run_holdout(config)
             from .explore import run_exploration
             run_exploration(config)
+            from .site import build_game
+            build_game()
             from .report import render
             render()
         from .build import compact

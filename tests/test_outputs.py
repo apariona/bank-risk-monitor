@@ -10,6 +10,7 @@ from bankrisk.config import APP_DATA, OUTPUTS, ROOT, load_config
 from bankrisk.freeze import require_frozen
 from bankrisk.holdout import CASES
 from bankrisk.labels import METRICS
+from bankrisk.site import ROUNDS, pairs
 
 
 @pytest.mark.parametrize("name", list(report.TARGETS))
@@ -71,10 +72,33 @@ def test_labels_cover_every_ratio():
 
 def test_results_page_shows_the_failures_as_scored():
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
-    body = html[html.index('<table class="fails">'):].split("<tbody>")[1].split("</tbody>")[0]
+    rows = re.findall(r'<div class="row">(.*?)</div>', html)
     main = {r["method"]: r for r in report.load("backtest_holdout.json")["results"]
             if r["horizon_quarters"] == 4 and r["flag_rate"] == 0.05}
-    for method, css in (("score", "score"), ("equity_assets", "ratio")):
-        cells = re.findall(rf'<span class="pips {css}".*?</span>', body)
-        assert len(cells) == main[method]["failures"]
-        assert sum('class="on"' in x for x in cells) == main[method]["caught"]
+    for method, row in zip(("score", "equity_assets"), rows):
+        assert row.count("<i ") == main[method]["failures"]
+        assert row.count('class="hit') == main[method]["caught"]
+        assert row.count("known") == len(CASES)
+
+
+def test_game_pairs_follow_the_stated_rule():
+    """Recheck in pandas: the survivor is the open bank with the closest score in the same quarter and size group."""
+    p = pairs()
+    game = report.load("game.json")
+    assert len(p) == game["pairs"] and int((p["f_equity_assets"] < p["o_equity_assets"]).sum()) == game["less_equity_was_right"]
+    q = pd.read_parquet(APP_DATA / "bank_quarters.parquet", columns=["cert", "report_date", "peer_group", "score"])
+    b = pd.read_parquet(APP_DATA / "banks.parquet", columns=["cert", "status"])
+    for r in p.itertuples():
+        same = q[pd.to_datetime(q["report_date"]) == pd.Timestamp(r.report_date)]
+        me = same[same["cert"] == r.cert].iloc[0]
+        rest = same[(same["peer_group"] == me["peer_group"]) & same["cert"].isin(b.loc[b["status"] == "active", "cert"])]
+        gap = (rest["score"] - me["score"]).abs()
+        assert r.other_cert in set(rest.loc[gap <= gap.min() + 1e-4, "cert"])
+        assert pd.Timestamp(r.report_date) + pd.Timedelta(days=60) < pd.Timestamp(r.fail_date)
+
+
+def test_survivors_are_not_named_on_the_page():
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8").lower()
+    b = pd.read_parquet(APP_DATA / "banks.parquet", columns=["cert", "name"]).set_index("cert")["name"]
+    for cert in pairs().set_index("cert").loc[list(ROUNDS), "other_cert"]:
+        assert b[cert].lower() not in html
