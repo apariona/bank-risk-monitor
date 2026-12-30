@@ -80,3 +80,5 @@ Choices made while building this project, in order. Each says what was chosen, w
 **D-033. A static results page beside the app.** Free Streamlit apps sleep when unused, so a visitor may have to wait. `docs/index.html` loads at once and links to the app. Its numbers come from `outputs/` through the same templates as the README. It holds no new analysis.
 
 **D-034. The results page is a game.** The first version read like a report. The new one shows five pairs of real banks. The five failures were chosen by hand. The survivor is chosen by rule: the bank still open whose score was closest in the same quarter and size group. Survivors are not named, because looking like a failed bank on five numbers says little about them. All 20 pairs are counted in `outputs/game.json`, so the five shown cannot flatter the result. The README was cut to match, and the detail moved to `docs/METHOD.md`.
+
+**D-035. Search order.** Banks whose current name contains the search come first, then the largest. Before this, "JPMorgan Chase Bank" opened a $72 million Dearborn charter.

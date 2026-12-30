@@ -53,7 +53,7 @@ A sign-in window opens the first time. Then open the **Actions** tab on GitHub a
    - **Repository:** `YOUR-USERNAME/bank-risk-monitor`
    - **Branch:** `main`
    - **Main file path:** `app/app.py`
-4. Open **Advanced settings** and choose **Python 3.12**. No secrets are needed.
+4. Open **Advanced settings** and choose **Python 3.12**. Do not skip this: on 3.14 the build hangs, because pandas 2.2.3 has no ready-made install for it. No secrets are needed.
 5. Select **Deploy**. The first build takes a few minutes.
 
 ## 5. Check the live app

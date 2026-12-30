@@ -47,6 +47,17 @@ def test_search(query, expect):
     assert not at.exception and expect.lower() in text(at).lower()
 
 
+@pytest.mark.parametrize("query,cert", [("JPMorgan Chase Bank", 628), ("signature bank", 57053), ("wells fargo", 3511),
+                                        ("first republic", 59017), ("bank of america", 3510)])
+def test_the_bank_people_mean_comes_first(query, cert):
+    import common
+    assert common.search(query).iloc[0]["cert"] == cert
+
+
+def test_app_opens_on_the_large_jpmorgan_charter():
+    assert "certificate 628 " in text(page("lookup"))
+
+
 def test_every_quarter_and_ratio_of_a_failed_thrift_renders():
     import common
     b = common.query("""SELECT cert FROM bank_quarters JOIN banks USING (cert)

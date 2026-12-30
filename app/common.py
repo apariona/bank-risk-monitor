@@ -79,7 +79,8 @@ def output(name: str):
 
 
 def search(text: str) -> pd.DataFrame:
-    """Match an FDIC certificate number exactly, or every word of a name (current or past)."""
+    """Match an FDIC certificate number exactly, or every word of a name (current or past).
+    Banks whose current name contains the search come first, then the largest."""
     b, text = banks(), text.strip()
     if not text:
         return b.iloc[0:0]
@@ -89,7 +90,9 @@ def search(text: str) -> pd.DataFrame:
     keep = pd.Series(True, index=b.index)
     for word in text.lower().replace(",", " ").split():
         keep &= hay.str.contains(word, regex=False)
-    return b[keep]
+    hits = b[keep]
+    current = hits["name"].str.lower().str.contains(text.lower(), regex=False)
+    return hits.assign(current=current).sort_values(["current", "assets_k"], ascending=False, kind="stable").drop(columns="current")
 
 
 # ---- wording ---------------------------------------------------------------
