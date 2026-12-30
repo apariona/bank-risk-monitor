@@ -76,3 +76,5 @@ Choices made while building this project, in order. Each says what was chosen, w
 **D-031. Smaller database.** The raw tables are dropped after staging and the file is compacted. The raw downloads stay in `data/raw/`.
 
 **D-032. Lint in CI, but no reformatting.** Reformatting the locked files would change their hash.
+
+**D-033. A static results page beside the app.** Free Streamlit apps sleep when unused, so a visitor may have to wait. `docs/index.html` loads at once and links to the app. Its numbers come from `outputs/` through the same templates as the README. It holds no new analysis.

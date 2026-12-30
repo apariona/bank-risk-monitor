@@ -3,6 +3,8 @@
 
 A Streamlit app that scores U.S. banks on financial risk relative to banks of similar size, with a backtest against real bank failures. Built on public FDIC data: {{bank_quarters}} quarterly reports from {{banks}} insured banks, {{first_quarter}} to {{last_quarter}}.
 
+{{live_links}}
+
 ## Key finding
 
 **A twelve-ratio score did not clearly beat one simple ratio, equity divided by assets.**
@@ -117,6 +119,7 @@ The backtest needs the full database, so run `refresh` once first. It downloads 
 | `app/` | The Streamlit app |
 | `outputs/` | Saved results. Every figure in this README comes from here |
 | `data/app/` | The small data files the app reads |
+| `docs/index.html` | The results page hosted on GitHub Pages |
 | `docs/` | [Results explained](docs/RESULTS.md), [decisions](docs/DECISIONS.md), [data dictionary](docs/data_dictionary.md), [verification](docs/VERIFICATION.md), [deployment](docs/DEPLOY.md), [final report](docs/FINAL_REPORT.md), [interview guide](docs/INTERVIEW_GUIDE.md) |
 
 Data: [FDIC BankFind Suite API](https://api.fdic.gov/banks/docs/), downloaded {{downloaded}}. This project is not affiliated with or endorsed by the FDIC.

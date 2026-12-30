@@ -21,6 +21,12 @@ data:
   failure_fields: [CERT, NAME, FAILDATE, RESTYPE, RESTYPE1, CITY, PSTALP, QBFASSET, QBFDEP, COST]
   institution_fields: [CERT, NAME, CITY, STALP, ACTIVE, ENDEFYMD]
 
+# Shown on the results page (docs/index.html). Not part of the locked method.
+links:
+  repo: https://github.com/apariona/bank-risk-monitor
+  page: https://apariona.github.io/bank-risk-monitor/
+  app: ""        # paste the Streamlit address here after launch, then: python run.py report
+
 # ---- METHOD ----------------------------------------------------------------
 method:
   reporting_lag_days: 60         # a report is treated as public this long after quarter-end

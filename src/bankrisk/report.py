@@ -13,8 +13,10 @@ import pandas as pd
 
 from .config import OUTPUTS, ROOT, load_config
 from .explore import sign_test
+from .site import site_values
 
-TARGETS = {"README.md": ROOT / "README.md",
+TARGETS = {"index.html": ROOT / "docs" / "index.html",
+           "README.md": ROOT / "README.md",
            "FINAL_REPORT.md": ROOT / "docs" / "FINAL_REPORT.md",
            "RESULTS.md": ROOT / "docs" / "RESULTS.md",
            "INTERVIEW_GUIDE.md": ROOT / "docs" / "INTERVIEW_GUIDE.md"}
@@ -141,6 +143,7 @@ def values() -> dict[str, str]:
     v["verify_banks"], v["verify_miss"] = str(ver["bank"].nunique()), str(int((~ver["matches"]).sum()))
     v["industry_max_diff"] = f"{industry['difference_pct'].abs().max():.1f}%"
     v["lag"] = str(load_config()["method"]["reporting_lag_days"])
+    v.update(site_values())
     return v
 
 

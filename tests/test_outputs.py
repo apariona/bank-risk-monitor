@@ -67,3 +67,14 @@ def test_every_downloaded_field_is_documented():
 
 def test_labels_cover_every_ratio():
     assert set(METRICS) == set(load_config()["method"]["metrics"])
+
+
+def test_results_page_shows_the_failures_as_scored():
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    body = html[html.index('<table class="fails">'):].split("<tbody>")[1].split("</tbody>")[0]
+    main = {r["method"]: r for r in report.load("backtest_holdout.json")["results"]
+            if r["horizon_quarters"] == 4 and r["flag_rate"] == 0.05}
+    for method, css in (("score", "score"), ("equity_assets", "ratio")):
+        cells = re.findall(rf'<span class="pips {css}".*?</span>', body)
+        assert len(cells) == main[method]["failures"]
+        assert sum('class="on"' in x for x in cells) == main[method]["caught"]

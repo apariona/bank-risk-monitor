@@ -3,6 +3,8 @@
 
 A Streamlit app that scores U.S. banks on financial risk relative to banks of similar size, with a backtest against real bank failures. Built on public FDIC data: 556,280 quarterly reports from 9,687 insured banks, Q1 2005 to Q3 2026.
 
+**[See the results page](https://apariona.github.io/bank-risk-monitor/)**
+
 ## Key finding
 
 **A twelve-ratio score did not clearly beat one simple ratio, equity divided by assets.**
@@ -139,6 +141,7 @@ The backtest needs the full database, so run `refresh` once first. It downloads 
 | `app/` | The Streamlit app |
 | `outputs/` | Saved results. Every figure in this README comes from here |
 | `data/app/` | The small data files the app reads |
+| `docs/index.html` | The results page hosted on GitHub Pages |
 | `docs/` | [Results explained](docs/RESULTS.md), [decisions](docs/DECISIONS.md), [data dictionary](docs/data_dictionary.md), [verification](docs/VERIFICATION.md), [deployment](docs/DEPLOY.md), [final report](docs/FINAL_REPORT.md), [interview guide](docs/INTERVIEW_GUIDE.md) |
 
 Data: [FDIC BankFind Suite API](https://api.fdic.gov/banks/docs/), downloaded 2026-12-24. This project is not affiliated with or endorsed by the FDIC.

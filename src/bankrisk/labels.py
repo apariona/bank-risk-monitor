@@ -20,3 +20,19 @@ CATEGORIES = {"capital": "Capital", "liquidity": "Liquidity", "rate": "Interest 
               "credit": "Credit", "earnings": "Earnings and growth"}
 METHODS = {"score": "Peer score", "equity_assets": "Equity / assets only",
            "logistic_4q": "Logistic regression", "logistic_8q": "Logistic regression"}
+
+
+def bank_name(raw: str) -> str:
+    """FDIC failure records are in capitals; make them readable without mangling abbreviations."""
+    keep = {"FSB", "NB", "FS&LA", "B&T", "NA"}
+    small = {"OF", "AND", "THE"}
+    words = [w if w in keep else w.lower() if w in small and i else w.title() for i, w in enumerate(raw.split())]
+    return " ".join(words)
+
+
+def money(thousands) -> str:
+    v = float(thousands) * 1000
+    for size, unit in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
+        if abs(v) >= size:
+            return f"${v / size:,.1f}{unit}"
+    return f"${v:,.0f}"

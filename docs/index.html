@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from docs/templates/index.html by `python run.py report`. Edit the template, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Risk Monitor</title>
+<meta name="description" content="A twelve-ratio risk score for U.S. banks, tested against real bank failures and against one simple ratio.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <span class="name">Bank Risk Monitor</span>
+  <nav><a href="https://github.com/apariona/bank-risk-monitor">Code</a> <a href="https://github.com/apariona/bank-risk-monitor/blob/main/docs/RESULTS.md">Full results</a></nav>
+</header>
+
+<main>
+<section class="lead">
+  <h1>My twelve-ratio bank score did not clearly beat one simple ratio</h1>
+  <div class="intro">
+    <p>I scored every FDIC-insured bank against banks its own size, then checked whether a high score would have warned about real failures using only data that was public at the time.</p>
+    <p>It caught 15 of the 20 failures since 2020. Ranking banks on equity divided by assets, and nothing else, caught 12. Without the three large 2023 failures, both caught 12 of 17.</p>
+    <p class="actions"> <a class="btn quiet" href="https://github.com/apariona/bank-risk-monitor">See the code</a></p>
+    <p class="by">By Alejandro Pariona. Python, DuckDB SQL, scikit-learn and Streamlit, on 556,280 quarterly reports from 9,687 banks.</p>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Every failure since 2020</h2>
+    <p>Filled squares count how many of the last four quarterly rankings put the bank in the riskiest 5%. One is enough to count as caught.</p>
+    <p><span class="swatch"></span> I chose the ratios knowing what happened to these three banks, so they are not a fair test.</p>
+  </div>
+  <div class="body">
+    <table class="fails">
+      <thead><tr><th scope="col">Bank</th><th scope="col" class="opt">Failed</th><th scope="col" class="opt num">Assets</th><th scope="col">Score</th><th scope="col">Equity / assets</th></tr></thead>
+      <tbody>
+<tr><th scope="row">Ericson State Bank<small>Feb 2020, $100.9M</small></th><td class="opt">Feb 2020</td><td class="opt num">$100.9M</td><td><span class="pips score" role="img" aria-label="Flagged in 3 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">The First State Bank<small>Apr 2020, $151.8M</small></th><td class="opt">Apr 2020</td><td class="opt num">$151.8M</td><td><span class="pips score" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">First City Bank of Florida<small>Oct 2020, $136.6M</small></th><td class="opt">Oct 2020</td><td class="opt num">$136.6M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">Almena State Bank<small>Oct 2020, $65.7M</small></th><td class="opt">Oct 2020</td><td class="opt num">$65.7M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr class=known><th scope="row">Silicon Valley Bank<small>Mar 2023, $209.0B</small></th><td class="opt">Mar 2023</td><td class="opt num">$209.0B</td><td><span class="pips score" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr class=known><th scope="row">Signature Bank<small>Mar 2023, $110.4B</small></th><td class="opt">Mar 2023</td><td class="opt num">$110.4B</td><td><span class="pips score" role="img" aria-label="Flagged in 3 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr class=known><th scope="row">First Republic Bank<small>May 2023, $212.6B</small></th><td class="opt">May 2023</td><td class="opt num">$212.6B</td><td><span class="pips score" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Heartland Tri-State Bank<small>Jul 2023, $139.4M</small></th><td class="opt">Jul 2023</td><td class="opt num">$139.4M</td><td><span class="pips score" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Citizens Bank<small>Nov 2023, $60.4M</small></th><td class="opt">Nov 2023</td><td class="opt num">$60.4M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">Republic Bank<small>Apr 2024, $5.9B</small></th><td class="opt">Apr 2024</td><td class="opt num">$5.9B</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">First NB of Lindsay<small>Oct 2024, $107.8M</small></th><td class="opt">Oct 2024</td><td class="opt num">$107.8M</td><td><span class="pips score" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Pulaski Savings Bank<small>Jan 2025, $49.5M</small></th><td class="opt">Jan 2025</td><td class="opt num">$49.5M</td><td><span class="pips score" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Santa Anna National Bank<small>Jun 2025, $76.9M</small></th><td class="opt">Jun 2025</td><td class="opt num">$76.9M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Metropolitan Capital B&amp;T<small>Jan 2026, $261.2M</small></th><td class="opt">Jan 2026</td><td class="opt num">$261.2M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">Community Bank and Trust - West Georgia<small>May 2026, $305.7M</small></th><td class="opt">May 2026</td><td class="opt num">$305.7M</td><td><span class="pips score" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">Kentland FS&amp;LA<small>Jul 2026, $3.8M</small></th><td class="opt">Jul 2026</td><td class="opt num">$3.8M</td><td><span class="pips score" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 3 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+<tr><th scope="row">Small Business Bank<small>Jul 2026, $72.9M</small></th><td class="opt">Jul 2026</td><td class="opt num">$72.9M</td><td><span class="pips score" role="img" aria-label="Flagged in 3 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 2 of 4 quarters"><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+<tr><th scope="row">Tioga-Franklin Savings Bank<small>Aug 2026, $68.4M</small></th><td class="opt">Aug 2026</td><td class="opt num">$68.4M</td><td><span class="pips score" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
+<tr><th scope="row">Nano Banc<small>Sep 2026, $736.2M</small></th><td class="opt">Sep 2026</td><td class="opt num">$736.2M</td><td><span class="pips score" role="img" aria-label="Flagged in 4 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 3 of 4 quarters"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></td></tr>
+<tr><th scope="row">United Fidelity Bank FSB<small>Nov 2026, $5.9B</small></th><td class="opt">Nov 2026</td><td class="opt num">$5.9B</td><td><span class="pips score" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td><td><span class="pips ratio" role="img" aria-label="Flagged in 0 of 4 quarters"><i></i><i></i><i></i><i></i></span></td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Caught</th><td class="opt"></td><td class="opt"></td><td>15 of 20</td><td>12 of 20</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Low equity is a late sign</h2>
+    <p>On the 535 failures from 2007 to 2019, the simple ratio was better, 93% caught against 88%. Its lead comes from the last three quarters before failure. By their last report, 44% of failing banks had equity under two percent of assets.</p>
+    <p>Two years out, the score flagged more. The recent failures do not confirm that, so it is an idea to test and not a result.</p>
+  </div>
+  <div class="body">
+    <h3>Share of failing banks flagged, 2007 to 2019</h3>
+    <div class="key"><span><i style="background:var(--score)"></i>Score</span><span><i style="background:var(--ratio)"></i>Equity / assets</span></div>
+    <div id="lead" class="chart"></div>
+    <details><summary>Show the numbers</summary>
+    <table id="lead-data" data-total="535">
+      <thead><tr><th scope="col">Quarters before failure</th><th scope="col">Score</th><th scope="col">Equity / assets</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td>396</td><td>496</td></tr>
+<tr><td>2</td><td>357</td><td>444</td></tr>
+<tr><td>3</td><td>309</td><td>373</td></tr>
+<tr><td>4</td><td>283</td><td>287</td></tr>
+<tr><td>5</td><td>231</td><td>232</td></tr>
+<tr><td>6</td><td>184</td><td>171</td></tr>
+<tr><td>7</td><td>154</td><td>142</td></tr>
+<tr><td>8</td><td>144</td><td>110</td></tr>
+      </tbody>
+    </table></details>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>The three 2023 failures, quarter by quarter</h2>
+    <p>The score flagged Silicon Valley Bank (SVB) in 4 of its last 8 quarters, but not in the final two.</p>
+    <p>On SVB's last report, its interest rate risk ranked 97 out of 100. Its liquidity ranked only 38, because the score treats securities as easy to sell. SVB showed that securities carrying large losses are not.</p>
+  </div>
+  <div class="body">
+    <table class="cases">
+      <thead><tr><td></td><td></td><th scope="col"><span class="ends"><span>May 2021</span><span>Mar 2023</span></span></th></tr></thead>
+      <tbody>
+<tr class=first><th scope="rowgroup" rowspan="2">Silicon Valley Bank</th><td>Score</td><td><span class="pips score" role="img" aria-label="Quarters flagged: Nov 2021, Mar 2022, May 2022, Aug 2022"><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></td></tr>
+<tr><td>Equity / assets</td><td><span class="pips ratio" role="img" aria-label="Quarters flagged: May 2021, Aug 2021, Nov 2021, Mar 2022"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+<tr class=first><th scope="rowgroup" rowspan="2">Signature Bank</th><td>Score</td><td><span class="pips score" role="img" aria-label="Quarters flagged: May 2021, Aug 2021, Nov 2021, Mar 2022, May 2022, Aug 2022, Mar 2023"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i></span></td></tr>
+<tr><td>Equity / assets</td><td><span class="pips ratio" role="img" aria-label="Quarters flagged: Aug 2021, Nov 2021, Mar 2022"><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span></td></tr>
+<tr class=first><th scope="rowgroup" rowspan="2">First Republic Bank</th><td>Score</td><td><span class="pips score" role="img" aria-label="Quarters flagged: Aug 2022, Mar 2023"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i></span></td></tr>
+<tr><td>Equity / assets</td><td><span class="pips ratio" role="img" aria-label="Quarters flagged: none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The last eight quarterly rankings in date order, dated by when the data was public. A filled square means the riskiest 5%.</p>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>The app</h2><p>Look up any bank, compare up to three, follow the industry since 2005, and read the full backtest.</p></div>
+  <div class="body"><img src="screenshots/lookup.jpg" width="1040" height="1056" loading="lazy" alt="The Bank Lookup page showing Silicon Valley Bank's risk score, its five category scores and its ratios beside the peer median."></div>
+</section>
+
+<section>
+  <div class="head"><h2>How far to trust it</h2></div>
+  <div class="body prose">
+    <p><strong>Most flags are false alarms.</strong> Only 0.6% of the score's flags since 2020 were followed by a failure within four quarters. It shows where to look first. It does not predict failures.</p>
+    <p><strong>The test came after the method.</strong> I developed it on failures through 2019 and committed it with a hash that blocks later changes. Only then did I run it on failures from 2020.</p>
+    <p><strong>The numbers were checked.</strong> 40 of 44 figures match reports from the FDIC and federal inspectors general, and the <a href="https://github.com/apariona/bank-risk-monitor/blob/main/docs/VERIFICATION.md">exceptions are listed</a>.</p>
+    <p><strong>Some things it cannot see.</strong> Reports come out once a quarter, so a deposit run can be over before the next one. Fraud and poor management are not in the data.</p>
+  </div>
+</section>
+</main>
+
+<footer><p>Educational screening tool using public FDIC data. It is not a failure prediction, an official rating or financial advice, and it is not affiliated with the FDIC.</p></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Publish the app
 
-Nothing has been published yet. These steps put the code on GitHub and the app on Streamlit Community Cloud, which is free for public apps.
+These steps put the code on GitHub and the app on Streamlit Community Cloud, which is free for public apps.
 
 ## Before you start
 
@@ -61,7 +61,17 @@ A sign-in window opens the first time. Then open the **Actions** tab on GitHub a
 - Search `24735`. You should see Silicon Valley Bank, marked as failed.
 - Open Compare, Industry, Backtest and Methodology.
 - Open it on your phone.
-- Add the link to the top of `docs/templates/README.md`, then run `.\.venv\Scripts\python.exe run.py report`, commit and push.
+- Paste the app's address into `app:` under `links:` in `config.yaml`, then run `.\.venv\Scripts\python.exe run.py report`, commit and push. This adds the link to the README and to the results page.
+
+## 6. Turn on the results page
+
+`docs/index.html` is a quick-loading summary that GitHub hosts for free. Unlike the app, it never sleeps.
+
+1. On GitHub, open the repository's **Settings**, then **Pages**.
+2. Under **Source**, choose **Deploy from a branch**.
+3. Choose the branch `main` and the folder `/docs`, then select **Save**.
+4. After a minute or two it opens at https://YOUR-USERNAME.github.io/bank-risk-monitor/.
+5. Put that address in the **Website** box, behind the gear next to **About** on the repository's main page.
 
 ## Updating the data
 

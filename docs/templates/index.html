@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Generated from docs/templates/index.html by `python run.py report`. Edit the template, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Risk Monitor</title>
+<meta name="description" content="A twelve-ratio risk score for U.S. banks, tested against real bank failures and against one simple ratio.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top">
+  <span class="name">Bank Risk Monitor</span>
+  <nav><a href="{{repo_url}}">Code</a> <a href="{{repo_url}}/blob/main/docs/RESULTS.md">Full results</a></nav>
+</header>
+
+<main>
+<section class="lead">
+  <h1>My twelve-ratio bank score did not clearly beat one simple ratio</h1>
+  <div class="intro">
+    <p>I scored every FDIC-insured bank against banks its own size, then checked whether a high score would have warned about real failures using only data that was public at the time.</p>
+    <p>It caught {{hold_score_4q5_caught}} of the {{hold_score_4q5_n}} failures since 2020. Ranking banks on equity divided by assets, and nothing else, caught {{hold_eq_4q5_caught}}. Without the three large 2023 failures, both caught {{ex_score_4q5_caught}} of {{ex_score_4q5_n}}.</p>
+    <p class="actions">{{app_button}} <a class="btn quiet" href="{{repo_url}}">See the code</a></p>
+    <p class="by">By Alejandro Pariona. Python, DuckDB SQL, scikit-learn and Streamlit, on {{bank_quarters}} quarterly reports from {{banks}} banks.</p>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Every failure since 2020</h2>
+    <p>Filled squares count how many of the last four quarterly rankings put the bank in the riskiest 5%. One is enough to count as caught.</p>
+    <p><span class="swatch"></span> I chose the ratios knowing what happened to these three banks, so they are not a fair test.</p>
+  </div>
+  <div class="body">
+    <table class="fails">
+      <thead><tr><th scope="col">Bank</th><th scope="col" class="opt">Failed</th><th scope="col" class="opt num">Assets</th><th scope="col">Score</th><th scope="col">Equity / assets</th></tr></thead>
+      <tbody>
+{{failure_rows}}
+      </tbody>
+      <tfoot><tr><th scope="row">Caught</th><td class="opt"></td><td class="opt"></td><td>{{hold_score_4q5_caught}} of {{hold_score_4q5_n}}</td><td>{{hold_eq_4q5_caught}} of {{hold_eq_4q5_n}}</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Low equity is a late sign</h2>
+    <p>On the {{lead_dev_1_n}} failures from 2007 to 2019, the simple ratio was better, {{dev_eq_4q5_share}} caught against {{dev_score_4q5_share}}. Its lead comes from the last three quarters before failure. By their last report, {{dev_under2}} of failing banks had equity under two percent of assets.</p>
+    <p>Two years out, the score flagged more. The recent failures do not confirm that, so it is an idea to test and not a result.</p>
+  </div>
+  <div class="body">
+    <h3>Share of failing banks flagged, 2007 to 2019</h3>
+    <div class="key"><span><i style="background:var(--score)"></i>Score</span><span><i style="background:var(--ratio)"></i>Equity / assets</span></div>
+    <div id="lead" class="chart"></div>
+    <details><summary>Show the numbers</summary>
+    <table id="lead-data" data-total="{{lead_dev_1_n}}">
+      <thead><tr><th scope="col">Quarters before failure</th><th scope="col">Score</th><th scope="col">Equity / assets</th></tr></thead>
+      <tbody>
+{{lead_rows}}
+      </tbody>
+    </table></details>
+  </div>
+</section>
+
+<section>
+  <div class="head">
+    <h2>The three 2023 failures, quarter by quarter</h2>
+    <p>The score flagged Silicon Valley Bank (SVB) in {{svb_flagged5}} of its last {{svb_n}} quarters, but not in the final two.</p>
+    <p>On SVB's last report, its interest rate risk ranked {{svb_rate}} out of 100. Its liquidity ranked only {{svb_liquidity}}, because the score treats securities as easy to sell. SVB showed that securities carrying large losses are not.</p>
+  </div>
+  <div class="body">
+    <table class="cases">
+      <thead><tr><td></td><td></td><th scope="col"><span class="ends"><span>{{case_first}}</span><span>{{case_last}}</span></span></th></tr></thead>
+      <tbody>
+{{case_rows}}
+      </tbody>
+    </table>
+    <p class="note">The last eight quarterly rankings in date order, dated by when the data was public. A filled square means the riskiest 5%.</p>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>The app</h2><p>Look up any bank, compare up to three, follow the industry since {{first_year}}, and read the full backtest.</p></div>
+  <div class="body"><img src="screenshots/lookup.jpg" width="1040" height="1056" loading="lazy" alt="The Bank Lookup page showing Silicon Valley Bank's risk score, its five category scores and its ratios beside the peer median."></div>
+</section>
+
+<section>
+  <div class="head"><h2>How far to trust it</h2></div>
+  <div class="body prose">
+    <p><strong>Most flags are false alarms.</strong> Only {{hold_score_4q5_precision}} of the score's flags since 2020 were followed by a failure within four quarters. It shows where to look first. It does not predict failures.</p>
+    <p><strong>The test came after the method.</strong> I developed it on failures through 2019 and committed it with a hash that blocks later changes. Only then did I run it on failures from 2020.</p>
+    <p><strong>The numbers were checked.</strong> {{verify_ok}} of {{verify_n}} figures match reports from the FDIC and federal inspectors general, and the <a href="{{repo_url}}/blob/main/docs/VERIFICATION.md">exceptions are listed</a>.</p>
+    <p><strong>Some things it cannot see.</strong> Reports come out once a quarter, so a deposit run can be over before the next one. Fraud and poor management are not in the data.</p>
+  </div>
+</section>
+</main>
+
+<footer><p>Educational screening tool using public FDIC data. It is not a failure prediction, an official rating or financial advice, and it is not affiliated with the FDIC.</p></footer>
+<script src="site.js"></script>
+</body>
+</html>

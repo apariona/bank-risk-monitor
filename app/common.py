@@ -15,7 +15,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from bankrisk.config import APP_DATA, OUTPUTS, load_config
-from bankrisk.labels import CATEGORIES, METHODS, METRICS  # noqa: F401  (re-exported to pages)
+from bankrisk.labels import CATEGORIES, METHODS, METRICS, bank_name, money  # noqa: F401  (re-exported to pages)
 
 BLUE, ORANGE, AQUA, GREY, INK, MUTED, GRID = (
     "#257de0", "#f47230", "#00b894", "#b9bec6", "#191919", "#666666", "#e8eaed")
@@ -101,22 +101,6 @@ def quarter(d) -> str:
 def day(d) -> str:
     d = pd.Timestamp(d)
     return f"{d:%B} {d.day}, {d.year}"
-
-
-def bank_name(raw: str) -> str:
-    """FDIC failure records are in capitals; make them readable without mangling abbreviations."""
-    keep = {"FSB", "NB", "FS&LA", "B&T", "NA"}
-    small = {"OF", "AND", "THE"}
-    words = [w if w in keep else w.lower() if w in small and i else w.title() for i, w in enumerate(raw.split())]
-    return " ".join(words)
-
-
-def money(thousands) -> str:
-    v = float(thousands) * 1000
-    for size, unit in ((1e12, "T"), (1e9, "B"), (1e6, "M")):
-        if abs(v) >= size:
-            return f"${v / size:,.1f}{unit}"
-    return f"${v:,.0f}"
 
 
 def ratio(v) -> str:

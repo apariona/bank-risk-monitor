@@ -49,7 +49,7 @@ At these settings the score missed 5 of 20 holdout failures: Heartland Tri-State
 - **The logistic model did not earn a place.** On the holdout it caught 12 of 20 at four quarters and 11 of 20 at eight.
 - **The holdout is not fully blind,** because the ratios were chosen knowing about 2023.
 - **Amended figures** cannot be separated from original ones in this data source.
-- **Not deployed.** Nothing was pushed or published. [DEPLOY.md](DEPLOY.md) has the steps, and the GitHub Actions workflow has not run on GitHub yet.
+- **Free hosting.** The app sleeps when nobody uses it, so it can be slow to open. The [results page](index.html) does not sleep.
 
 ## Decisions to review
 
